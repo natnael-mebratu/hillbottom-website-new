@@ -141,6 +141,16 @@ async function main() {
     // (e.g. "UK 1 4 – 15 Floor") — see mergeLivePricing() in data.mjs. A
     // unitType with no match is simply never applied; an empty table (no
     // admin rows yet) falls back entirely to the static sheet values.
+    //
+    // Wiring pricing to a new project: this query only reads 'urban-kaza'
+    // because no other project has a price calculator page yet. To add
+    // one: (1) drop the `where p.slug = ...` filter (or extend it) here,
+    // (2) give that project's admin pricing rows a unitType convention of
+    // your choosing, (3) match it in a mergeLivePricing()-style overlay in
+    // data.mjs the same way Urban Kaza's UK_PRICE_LIST is overlaid, (4) in
+    // admin/src/pages/Admin.tsx's PricingSection, remove or extend the
+    // `.filter((p) => p.slug === "urban-kaza")` line so the project shows
+    // up in the admin dropdown again.
     const { rows: pricingRows } = await client.query(
       `select pp.unit_type, pp.price, pp.units_left
        from pricing_plans pp

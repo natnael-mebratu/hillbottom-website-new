@@ -7,7 +7,6 @@ import {
   clearAdminToken,
   type ProgressUpdate,
   type SiteMedia,
-  type Project,
   type ProjectStatus,
   type PricingPlan,
   type BlogPost,
@@ -20,10 +19,11 @@ import {
 import { VideoEmbed, isVideoUrl } from "@/components/VideoEmbed";
 import { ImageUrlField } from "@/components/ImageUrlField";
 import { RichTextEditor } from "@/components/RichTextEditor";
+import { Field } from "@/components/Field";
 
 const sections = [
   { id: "dashboard", label: "Dashboard" },
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Construction Status" },
   { id: "progress", label: "Progress Updates" },
   { id: "pricing", label: "Pricing & Plans" },
   { id: "team", label: "Team" },
@@ -77,33 +77,35 @@ function LoginForm({ onSuccess }: { onSuccess: () => void }) {
           Manage projects, construction updates, media, promo, and leads.
         </p>
         <div className="mt-7 space-y-4">
-          <input
-            required
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
-            className="admin-input"
-            autoComplete="username"
-          />
-          <div className="relative">
+          <Field label="Email">
             <input
               required
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              className="admin-input pr-16"
-              autoComplete="current-password"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="admin-input"
+              autoComplete="username"
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword((s) => !s)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white/40 hover:text-white"
-            >
-              {showPassword ? "Hide" : "Show"}
-            </button>
-          </div>
+          </Field>
+          <Field label="Password">
+            <div className="relative">
+              <input
+                required
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="admin-input pr-16"
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white/40 hover:text-white"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </Field>
           <button
             disabled={login.isPending}
             className="w-full bg-[#c09a60] px-4 py-3 text-sm font-semibold text-[#07111f] hover:bg-[#d2b277] disabled:opacity-60"
@@ -275,40 +277,47 @@ function ProgressSection() {
               <option value="dream">Dream (original render/visual)</option>
               <option value="actual">Actual (live site photo/video)</option>
             </select>
-            <ImageUrlField
-              value={draft.mediaUrl}
-              onChange={(url) => setDraft((d) => ({ ...d, mediaUrl: url }))}
-              placeholder="Image or video URL (YouTube, Vimeo, or direct file)"
-            />
+            <Field label="Media">
+              <ImageUrlField
+                value={draft.mediaUrl}
+                onChange={(url) => setDraft((d) => ({ ...d, mediaUrl: url }))}
+                placeholder="Image or video URL (YouTube, Vimeo, or direct file)"
+              />
+            </Field>
             {draft.mediaUrl && isVideoUrl(draft.mediaUrl) && (
               <div className="border border-white/10 p-1">
                 <VideoEmbed url={draft.mediaUrl} title="Preview" />
               </div>
             )}
-            <input
-              value={draft.milestoneLabel}
-              onChange={(e) => setDraft((d) => ({ ...d, milestoneLabel: e.target.value }))}
-              placeholder="Milestone label (e.g. Foundation)"
-              className="admin-input"
-            />
-            <textarea
-              value={draft.caption}
-              onChange={(e) => setDraft((d) => ({ ...d, caption: e.target.value }))}
-              placeholder="Caption / description"
-              rows={3}
-              className="admin-input resize-none"
-            />
-            <input
-              type="number"
-              min={0}
-              max={100}
-              value={draft.completionPercent}
-              onChange={(e) =>
-                setDraft((d) => ({ ...d, completionPercent: Number(e.target.value) }))
-              }
-              placeholder="Overall completion %"
-              className="admin-input"
-            />
+            <Field label="Milestone label">
+              <input
+                value={draft.milestoneLabel}
+                onChange={(e) => setDraft((d) => ({ ...d, milestoneLabel: e.target.value }))}
+                placeholder="e.g. Foundation"
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Caption">
+              <textarea
+                value={draft.caption}
+                onChange={(e) => setDraft((d) => ({ ...d, caption: e.target.value }))}
+                rows={3}
+                className="admin-input resize-none"
+              />
+            </Field>
+            <Field label="Overall completion %">
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={draft.completionPercent}
+                onChange={(e) =>
+                  setDraft((d) => ({ ...d, completionPercent: Number(e.target.value) }))
+                }
+                placeholder="e.g. 65"
+                className="admin-input"
+              />
+            </Field>
             <button
               type="submit"
               disabled={createUpdate.isPending}
@@ -367,12 +376,14 @@ function MediaSection() {
         <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Public media</p>
         <h2 className="mt-2 text-xl font-semibold">Home hero video</h2>
         <div className="mt-5 space-y-2">
-          <input
-            value={current.heroVideoUrl}
-            onChange={(e) => field("heroVideoUrl", e.target.value)}
-            placeholder="Direct .mp4 or .webm file URL"
-            className="admin-input"
-          />
+          <Field label="Video URL">
+            <input
+              value={current.heroVideoUrl}
+              onChange={(e) => field("heroVideoUrl", e.target.value)}
+              placeholder="Direct .mp4 or .webm file URL"
+              className="admin-input"
+            />
+          </Field>
           <p className="text-xs text-white/40">Background video on the homepage. Must be a direct video file link, not a YouTube/Vimeo page.</p>
         </div>
       </div>
@@ -381,18 +392,22 @@ function MediaSection() {
         <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Public media</p>
         <h2 className="mt-2 text-xl font-semibold">Virtual tour</h2>
         <div className="mt-5 space-y-2">
-          <input
-            value={current.virtualTourUrl}
-            onChange={(e) => field("virtualTourUrl", e.target.value)}
-            placeholder="Virtual tour link (e.g. Panoee tour URL)"
-            className="admin-input"
-          />
-          <input
-            value={current.virtualTourTitle}
-            onChange={(e) => field("virtualTourTitle", e.target.value)}
-            placeholder="Small title shown above the tour (e.g. Urban Kaza Virtual Tour)"
-            className="admin-input"
-          />
+          <Field label="Tour link">
+            <input
+              value={current.virtualTourUrl}
+              onChange={(e) => field("virtualTourUrl", e.target.value)}
+              placeholder="e.g. a Panoee tour URL"
+              className="admin-input"
+            />
+          </Field>
+          <Field label="Title">
+            <input
+              value={current.virtualTourTitle}
+              onChange={(e) => field("virtualTourTitle", e.target.value)}
+              placeholder="e.g. Urban Kaza Virtual Tour"
+              className="admin-input"
+            />
+          </Field>
           <p className="text-xs text-white/40">Shows on the Virtual Tours page. Leave the link blank to hide it.</p>
         </div>
       </div>
@@ -405,36 +420,43 @@ function MediaSection() {
           the standalone page the billboard QR code points to.
         </p>
         <div className="mt-5 space-y-4">
-          <input
-            value={current.promoVideoUrl}
-            onChange={(e) => field("promoVideoUrl", e.target.value)}
-            placeholder="Promo video URL (YouTube link)"
-            className="admin-input"
-          />
+          <Field label="Video URL">
+            <input
+              value={current.promoVideoUrl}
+              onChange={(e) => field("promoVideoUrl", e.target.value)}
+              placeholder="YouTube link"
+              className="admin-input"
+            />
+          </Field>
           {current.promoVideoUrl && (
             <div className="border border-white/10 p-1 max-w-xs">
               <VideoEmbed url={current.promoVideoUrl} title="Promo video preview" />
             </div>
           )}
-          <input
-            value={current.promoGiftTitle}
-            onChange={(e) => field("promoGiftTitle", e.target.value)}
-            placeholder="Giveaway badge text (e.g. Free Flight)"
-            className="admin-input"
-          />
-          <textarea
-            value={current.promoGiftBody}
-            onChange={(e) => field("promoGiftBody", e.target.value)}
-            placeholder="Giveaway description"
-            rows={3}
-            className="admin-input resize-none"
-          />
-          <input
-            value={current.promoPartnerUrl}
-            onChange={(e) => field("promoPartnerUrl", e.target.value)}
-            placeholder="Partner link (e.g. Travel Sultan Instagram)"
-            className="admin-input"
-          />
+          <Field label="Giveaway badge text">
+            <input
+              value={current.promoGiftTitle}
+              onChange={(e) => field("promoGiftTitle", e.target.value)}
+              placeholder="e.g. Free Flight"
+              className="admin-input"
+            />
+          </Field>
+          <Field label="Giveaway description">
+            <textarea
+              value={current.promoGiftBody}
+              onChange={(e) => field("promoGiftBody", e.target.value)}
+              rows={3}
+              className="admin-input resize-none"
+            />
+          </Field>
+          <Field label="Partner link">
+            <input
+              value={current.promoPartnerUrl}
+              onChange={(e) => field("promoPartnerUrl", e.target.value)}
+              placeholder="e.g. Travel Sultan Instagram"
+              className="admin-input"
+            />
+          </Field>
         </div>
       </div>
 
@@ -454,12 +476,14 @@ function MediaSection() {
             />
             Show banner on the Price Calculator
           </label>
-          <input
-            value={current.priceCalcPromoText}
-            onChange={(e) => field("priceCalcPromoText", e.target.value)}
-            placeholder="Banner text (e.g. Limited-time: extra 2% off this month)"
-            className="admin-input"
-          />
+          <Field label="Banner text">
+            <input
+              value={current.priceCalcPromoText}
+              onChange={(e) => field("priceCalcPromoText", e.target.value)}
+              placeholder="e.g. Limited-time: extra 2% off this month"
+              className="admin-input"
+            />
+          </Field>
         </div>
       </div>
 
@@ -487,153 +511,82 @@ const projectStatuses: ProjectStatus[] = [
   "completed",
 ];
 
-const emptyProjectDraft = {
-  slug: "",
-  name: "",
+const emptyStatusDraft = {
   status: "upcoming" as ProjectStatus,
-  location: "",
-  summary: "",
-  heroImageUrl: "",
   completionPercent: 0,
   currentStage: "",
   nextMilestone: "",
-  unitTypes: [] as Record<string, unknown>[],
-  floorPlans: [] as Record<string, unknown>[],
 };
 
+// Only status/completionPercent/currentStage/nextMilestone actually reach
+// the live site (construction.html's status cards, via fetchData.mjs).
+// name/location/summary/heroImageUrl exist on the Project record but no
+// page template reads them — a real new project always needs its own
+// hand-built page anyway, so there's no "add project" form here; new
+// projects are a code task, this panel only updates status on existing ones.
 function ProjectsSection() {
   const queryClient = useQueryClient();
   const projects = useAuthedQuery(["admin-projects"], () => api.listProjects());
-  const [draft, setDraft] = useState(emptyProjectDraft);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [projectId, setProjectId] = useState<number | null>(null);
+  const activeProjectId = projectId ?? projects.data?.[0]?.id ?? null;
+  const activeProject = projects.data?.find((p) => p.id === activeProjectId);
+
+  const [draft, setDraft] = useState(emptyStatusDraft);
+  const [loadedFor, setLoadedFor] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
 
-  function invalidate() {
-    queryClient.invalidateQueries({ queryKey: ["admin-projects"] });
-    queryClient.invalidateQueries({ queryKey: ["projects"] });
-  }
-
-  const createProject = useMutation({
-    mutationFn: () => api.createProject(draft),
-    onSuccess: () => {
-      setDraft(emptyProjectDraft);
-      setSaved(true);
-      window.setTimeout(() => setSaved(false), 2500);
-      invalidate();
-    },
-  });
-
-  const updateProject = useMutation({
-    mutationFn: (id: number) => api.updateProject(id, draft),
-    onSuccess: () => {
-      setDraft(emptyProjectDraft);
-      setEditingId(null);
-      setSaved(true);
-      window.setTimeout(() => setSaved(false), 2500);
-      invalidate();
-    },
-  });
-
-  const deleteProject = useMutation({
-    mutationFn: (id: number) => api.deleteProject(id),
-    onSuccess: invalidate,
-  });
-
-  function startEdit(project: Project) {
-    setEditingId(project.id);
+  if (activeProject && loadedFor !== activeProject.id) {
+    setLoadedFor(activeProject.id);
     setDraft({
-      slug: project.slug,
-      name: project.name,
-      status: project.status,
-      location: project.location ?? "",
-      summary: project.summary ?? "",
-      heroImageUrl: project.heroImageUrl ?? "",
-      completionPercent: project.completionPercent ?? 0,
-      currentStage: project.currentStage ?? "",
-      nextMilestone: project.nextMilestone ?? "",
-      unitTypes: project.unitTypes,
-      floorPlans: project.floorPlans,
+      status: activeProject.status,
+      completionPercent: activeProject.completionPercent ?? 0,
+      currentStage: activeProject.currentStage ?? "",
+      nextMilestone: activeProject.nextMilestone ?? "",
     });
   }
 
+  const updateProject = useMutation({
+    mutationFn: () => api.updateProject(activeProjectId!, draft),
+    onSuccess: () => {
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2500);
+      queryClient.invalidateQueries({ queryKey: ["admin-projects"] });
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+    },
+  });
+
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!draft.slug.trim() || !draft.name.trim()) return;
-    if (editingId) updateProject.mutate(editingId);
-    else createProject.mutate();
+    if (!activeProjectId) return;
+    updateProject.mutate();
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-      <section>
-        <div className="mb-5">
-          <p className="text-xs uppercase tracking-[0.25em] text-white/40">Portfolio</p>
-          <h2 className="mt-2 text-3xl font-semibold">Projects</h2>
+    <div className="max-w-xl">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.25em] text-white/40">Progress page</p>
+          <h2 className="mt-2 text-3xl font-semibold">Construction Status</h2>
         </div>
-        <div className="space-y-3">
-          {projects.data?.length === 0 && (
-            <div className="border border-white/10 bg-[#0d1b2d] p-8 text-white/45">
-              No projects yet.
-            </div>
-          )}
+        <select
+          value={activeProjectId ?? ""}
+          onChange={(e) => setProjectId(Number(e.target.value))}
+          className="admin-input w-auto"
+        >
           {projects.data?.map((project) => (
-            <article key={project.id} className="border border-white/10 bg-[#0d1b2d] p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#c09a60]">
-                    {project.status.replace(/_/g, " ")}
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold">{project.name}</h3>
-                  <p className="text-xs text-white/35 mt-1">/{project.slug}</p>
-                  {(project.currentStage || project.nextMilestone) && (
-                    <p className="text-xs text-white/45 mt-2">
-                      {project.currentStage || "—"} → {project.nextMilestone || "—"}
-                    </p>
-                  )}
-                </div>
-                <span className="text-xl font-semibold text-[#c09a60]">
-                  {project.completionPercent != null ? `${project.completionPercent}%` : "Not set"}
-                </span>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-white/35">
-                <button onClick={() => startEdit(project)} className="text-white/60 hover:text-white">
-                  Edit
-                </button>
-                <button
-                  onClick={() => { if (window.confirm(`Delete "${project.name}"? This can't be undone.`)) deleteProject.mutate(project.id); }}
-                  className="text-red-300/70 hover:text-red-300"
-                >
-                  Delete
-                </button>
-              </div>
-            </article>
+            <option key={project.id} value={project.id}>
+              {project.name}
+            </option>
           ))}
-        </div>
-      </section>
+        </select>
+      </div>
 
-      <aside>
-        <form onSubmit={submit} className="border border-white/10 bg-[#0d1b2d] p-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">
-            {editingId ? "Edit project" : "New project"}
-          </p>
-          <h2 className="mt-2 text-xl font-semibold">
-            {editingId ? "Update project" : "Add project"}
-          </h2>
-          <div className="mt-5 space-y-4">
-            <input
-              required
-              value={draft.name}
-              onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
-              placeholder="Project name"
-              className="admin-input"
-            />
-            <input
-              required
-              value={draft.slug}
-              onChange={(e) => setDraft((d) => ({ ...d, slug: e.target.value }))}
-              placeholder="URL slug (e.g. my-project)"
-              className="admin-input"
-            />
+      <form onSubmit={submit} className="border border-white/10 bg-[#0d1b2d] p-6">
+        <p className="text-xs text-white/40">
+          Shows on the Progress page's status card for this project. Doesn't change the project's own page — that's edited in code.
+        </p>
+        <div className="mt-5 space-y-4">
+          <Field label="Status">
             <select
               value={draft.status}
               onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value as ProjectStatus }))}
@@ -645,24 +598,8 @@ function ProjectsSection() {
                 </option>
               ))}
             </select>
-            <input
-              value={draft.location}
-              onChange={(e) => setDraft((d) => ({ ...d, location: e.target.value }))}
-              placeholder="Location"
-              className="admin-input"
-            />
-            <textarea
-              value={draft.summary}
-              onChange={(e) => setDraft((d) => ({ ...d, summary: e.target.value }))}
-              placeholder="Summary"
-              rows={3}
-              className="admin-input resize-none"
-            />
-            <ImageUrlField
-              value={draft.heroImageUrl}
-              onChange={(url) => setDraft((d) => ({ ...d, heroImageUrl: url }))}
-              placeholder="Hero image URL"
-            />
+          </Field>
+          <Field label="Completion %">
             <input
               type="number"
               min={0}
@@ -671,49 +608,36 @@ function ProjectsSection() {
               onChange={(e) =>
                 setDraft((d) => ({ ...d, completionPercent: Number(e.target.value) }))
               }
-              placeholder="Completion %"
+              placeholder="e.g. 65"
               className="admin-input"
             />
-            <div className="border-t border-white/10 pt-4">
-              <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/35">
-                Construction page status card
-              </p>
-              <input
-                value={draft.currentStage}
-                onChange={(e) => setDraft((d) => ({ ...d, currentStage: e.target.value }))}
-                placeholder="Current stage (e.g. Foundation Complete)"
-                className="admin-input"
-              />
-              <input
-                value={draft.nextMilestone}
-                onChange={(e) => setDraft((d) => ({ ...d, nextMilestone: e.target.value }))}
-                placeholder="Next milestone (e.g. Block B — Oct 2026)"
-                className="admin-input mt-4"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={createProject.isPending || updateProject.isPending}
-              className="w-full bg-[#c09a60] px-4 py-3 text-sm font-semibold text-[#07111f] hover:bg-[#d2b277] disabled:opacity-60"
-            >
-              {editingId ? "Save changes" : "Add project"}
-            </button>
-            {editingId && (
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingId(null);
-                  setDraft(emptyProjectDraft);
-                }}
-                className="w-full border border-white/15 px-4 py-2 text-xs uppercase tracking-widest text-white/50 hover:text-white"
-              >
-                Cancel edit
-              </button>
-            )}
-            {saved && <p className="text-center text-xs text-emerald-300">Saved.</p>}
-          </div>
-        </form>
-      </aside>
+          </Field>
+          <Field label="Current stage">
+            <input
+              value={draft.currentStage}
+              onChange={(e) => setDraft((d) => ({ ...d, currentStage: e.target.value }))}
+              placeholder="e.g. Foundation Complete"
+              className="admin-input"
+            />
+          </Field>
+          <Field label="Next milestone">
+            <input
+              value={draft.nextMilestone}
+              onChange={(e) => setDraft((d) => ({ ...d, nextMilestone: e.target.value }))}
+              placeholder="e.g. Block B — Oct 2026"
+              className="admin-input"
+            />
+          </Field>
+          <button
+            type="submit"
+            disabled={updateProject.isPending || !activeProjectId}
+            className="w-full bg-[#c09a60] px-4 py-3 text-sm font-semibold text-[#07111f] hover:bg-[#d2b277] disabled:opacity-60"
+          >
+            {updateProject.isPending ? "Saving..." : "Save changes"}
+          </button>
+          {saved && <p className="text-center text-xs text-emerald-300">Saved. Run Publish to push it live.</p>}
+        </div>
+      </form>
     </div>
   );
 }
@@ -743,7 +667,10 @@ const UK_BAND_OPTIONS = [
 
 function PricingSection() {
   const queryClient = useQueryClient();
-  const projects = useAuthedQuery(["admin-projects"], () => api.listProjects());
+  const allProjects = useAuthedQuery(["admin-projects"], () => api.listProjects());
+  // Only Urban Kaza has a Price Calculator on the site — pricing entered for
+  // any other project is never read, so it isn't offered as a choice here.
+  const projects = { ...allProjects, data: allProjects.data?.filter((p) => p.slug === "urban-kaza") };
   const [projectId, setProjectId] = useState<number | null>(null);
   const activeProjectId = projectId ?? projects.data?.[0]?.id ?? null;
   const activeProject = projects.data?.find((p) => p.id === activeProjectId);
@@ -885,50 +812,58 @@ function PricingSection() {
           </p>
           <h2 className="mt-2 text-xl font-semibold">{editingId ? "Edit pricing" : "Add pricing"}</h2>
           <div className="mt-5 space-y-4">
-            {isUrbanKaza ? (
-              <select
-                required
-                value={draft.unitType}
-                onChange={(e) => setDraft((d) => ({ ...d, unitType: e.target.value }))}
-                className="admin-input"
-              >
-                <option value="">Select unit / floor band</option>
-                {UK_BAND_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>{opt}</option>
-                ))}
-              </select>
-            ) : (
-              <input
-                required
-                value={draft.unitType}
-                onChange={(e) => setDraft((d) => ({ ...d, unitType: e.target.value }))}
-                placeholder="Unit type (e.g. 2BR Apartment)"
-                className="admin-input"
-              />
-            )}
+            <Field label="Unit / floor band">
+              {isUrbanKaza ? (
+                <select
+                  required
+                  value={draft.unitType}
+                  onChange={(e) => setDraft((d) => ({ ...d, unitType: e.target.value }))}
+                  className="admin-input"
+                >
+                  <option value="">Select unit / floor band</option>
+                  {UK_BAND_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  required
+                  value={draft.unitType}
+                  onChange={(e) => setDraft((d) => ({ ...d, unitType: e.target.value }))}
+                  placeholder="e.g. 2BR Apartment"
+                  className="admin-input"
+                />
+              )}
+            </Field>
             <div className="grid grid-cols-2 gap-3">
-              <input
-                required
-                value={draft.price}
-                onChange={(e) => setDraft((d) => ({ ...d, price: e.target.value }))}
-                placeholder="Price"
-                className="admin-input"
-              />
-              <input
-                value={draft.currency}
-                onChange={(e) => setDraft((d) => ({ ...d, currency: e.target.value }))}
-                placeholder="Currency"
-                className="admin-input"
-              />
+              <Field label="Price">
+                <input
+                  required
+                  value={draft.price}
+                  onChange={(e) => setDraft((d) => ({ ...d, price: e.target.value }))}
+                  placeholder="e.g. 4200000"
+                  className="admin-input"
+                />
+              </Field>
+              <Field label="Currency">
+                <input
+                  value={draft.currency}
+                  onChange={(e) => setDraft((d) => ({ ...d, currency: e.target.value }))}
+                  placeholder="e.g. ETB"
+                  className="admin-input"
+                />
+              </Field>
             </div>
-            <input
-              type="number"
-              min={0}
-              value={draft.unitsLeft}
-              onChange={(e) => setDraft((d) => ({ ...d, unitsLeft: e.target.value }))}
-              placeholder="Units left (optional)"
-              className="admin-input"
-            />
+            <Field label="Units left">
+              <input
+                type="number"
+                min={0}
+                value={draft.unitsLeft}
+                onChange={(e) => setDraft((d) => ({ ...d, unitsLeft: e.target.value }))}
+                placeholder="optional"
+                className="admin-input"
+              />
+            </Field>
             <button
               type="submit"
               disabled={createPlan.isPending || updatePlan.isPending}
@@ -1062,45 +997,53 @@ function TeamSection() {
             {editingId ? "Edit member" : "New member"}
           </p>
           <div className="mt-5 space-y-4">
-            <input
-              required
-              value={draft.name}
-              onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
-              placeholder="Full name"
-              className="admin-input"
-            />
-            <input
-              required
-              value={draft.role}
-              onChange={(e) => setDraft((d) => ({ ...d, role: e.target.value }))}
-              placeholder="Role / title"
-              className="admin-input"
-            />
-            <input
-              value={draft.department}
-              onChange={(e) => setDraft((d) => ({ ...d, department: e.target.value }))}
-              placeholder="Department"
-              className="admin-input"
-            />
-            <textarea
-              value={draft.bio}
-              onChange={(e) => setDraft((d) => ({ ...d, bio: e.target.value }))}
-              placeholder="Short bio"
-              rows={3}
-              className="admin-input resize-none"
-            />
-            <ImageUrlField
-              value={draft.photoUrl}
-              onChange={(url) => setDraft((d) => ({ ...d, photoUrl: url }))}
-              placeholder="Photo URL"
-            />
-            <input
-              type="number"
-              value={draft.sortOrder}
-              onChange={(e) => setDraft((d) => ({ ...d, sortOrder: Number(e.target.value) }))}
-              placeholder="Sort order"
-              className="admin-input"
-            />
+            <Field label="Full name">
+              <input
+                required
+                value={draft.name}
+                onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Role / title">
+              <input
+                required
+                value={draft.role}
+                onChange={(e) => setDraft((d) => ({ ...d, role: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Department">
+              <input
+                value={draft.department}
+                onChange={(e) => setDraft((d) => ({ ...d, department: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Short bio">
+              <textarea
+                value={draft.bio}
+                onChange={(e) => setDraft((d) => ({ ...d, bio: e.target.value }))}
+                rows={3}
+                className="admin-input resize-none"
+              />
+            </Field>
+            <Field label="Photo">
+              <ImageUrlField
+                value={draft.photoUrl}
+                onChange={(url) => setDraft((d) => ({ ...d, photoUrl: url }))}
+                placeholder="Photo URL"
+              />
+            </Field>
+            <Field label="Sort order">
+              <input
+                type="number"
+                value={draft.sortOrder}
+                onChange={(e) => setDraft((d) => ({ ...d, sortOrder: Number(e.target.value) }))}
+                placeholder="lower shows first"
+                className="admin-input"
+              />
+            </Field>
             <button
               type="submit"
               disabled={createMember.isPending || updateMember.isPending}
@@ -1290,39 +1233,45 @@ function JobsSection() {
             {editingId ? "Edit job" : "New job"}
           </p>
           <div className="mt-5 space-y-4">
-            <input
-              required
-              value={draft.title}
-              onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-              placeholder="Job title"
-              className="admin-input"
-            />
-            <input
-              value={draft.department}
-              onChange={(e) => setDraft((d) => ({ ...d, department: e.target.value }))}
-              placeholder="Department"
-              className="admin-input"
-            />
-            <input
-              value={draft.location}
-              onChange={(e) => setDraft((d) => ({ ...d, location: e.target.value }))}
-              placeholder="Location"
-              className="admin-input"
-            />
-            <input
-              value={draft.employmentType}
-              onChange={(e) => setDraft((d) => ({ ...d, employmentType: e.target.value }))}
-              placeholder="Employment type (e.g. Full-time)"
-              className="admin-input"
-            />
-            <textarea
-              required
-              value={draft.description}
-              onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
-              placeholder="Job description"
-              rows={5}
-              className="admin-input resize-none"
-            />
+            <Field label="Job title">
+              <input
+                required
+                value={draft.title}
+                onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Department">
+              <input
+                value={draft.department}
+                onChange={(e) => setDraft((d) => ({ ...d, department: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Location">
+              <input
+                value={draft.location}
+                onChange={(e) => setDraft((d) => ({ ...d, location: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Employment type">
+              <input
+                value={draft.employmentType}
+                onChange={(e) => setDraft((d) => ({ ...d, employmentType: e.target.value }))}
+                placeholder="e.g. Full-time"
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Job description">
+              <textarea
+                required
+                value={draft.description}
+                onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
+                rows={5}
+                className="admin-input resize-none"
+              />
+            </Field>
             <label className="flex items-center gap-2 text-sm text-white/60">
               <input
                 type="checkbox"
@@ -1331,13 +1280,15 @@ function JobsSection() {
               />
               Open for applications
             </label>
-            <input
-              type="number"
-              value={draft.sortOrder}
-              onChange={(e) => setDraft((d) => ({ ...d, sortOrder: Number(e.target.value) }))}
-              placeholder="Sort order"
-              className="admin-input"
-            />
+            <Field label="Sort order">
+              <input
+                type="number"
+                value={draft.sortOrder}
+                onChange={(e) => setDraft((d) => ({ ...d, sortOrder: Number(e.target.value) }))}
+                placeholder="lower shows first"
+                className="admin-input"
+              />
+            </Field>
             <button
               type="submit"
               disabled={createJob.isPending || updateJob.isPending}
@@ -1470,39 +1421,47 @@ function TestimonialsSection() {
             {editingId ? "Edit testimonial" : "New testimonial"}
           </p>
           <div className="mt-5 space-y-4">
-            <input
-              required
-              value={draft.authorName}
-              onChange={(e) => setDraft((d) => ({ ...d, authorName: e.target.value }))}
-              placeholder="Author name"
-              className="admin-input"
-            />
-            <input
-              value={draft.location}
-              onChange={(e) => setDraft((d) => ({ ...d, location: e.target.value }))}
-              placeholder="Location (e.g. Addis Ababa, or London, UK)"
-              className="admin-input"
-            />
-            <textarea
-              required
-              value={draft.quote}
-              onChange={(e) => setDraft((d) => ({ ...d, quote: e.target.value }))}
-              placeholder="Quote"
-              rows={4}
-              className="admin-input resize-none"
-            />
-            <ImageUrlField
-              value={draft.photoUrl}
-              onChange={(url) => setDraft((d) => ({ ...d, photoUrl: url }))}
-              placeholder="Photo URL"
-            />
-            <input
-              type="number"
-              value={draft.sortOrder}
-              onChange={(e) => setDraft((d) => ({ ...d, sortOrder: Number(e.target.value) }))}
-              placeholder="Sort order"
-              className="admin-input"
-            />
+            <Field label="Author name">
+              <input
+                required
+                value={draft.authorName}
+                onChange={(e) => setDraft((d) => ({ ...d, authorName: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Location">
+              <input
+                value={draft.location}
+                onChange={(e) => setDraft((d) => ({ ...d, location: e.target.value }))}
+                placeholder="e.g. Addis Ababa, or London, UK"
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Quote">
+              <textarea
+                required
+                value={draft.quote}
+                onChange={(e) => setDraft((d) => ({ ...d, quote: e.target.value }))}
+                rows={4}
+                className="admin-input resize-none"
+              />
+            </Field>
+            <Field label="Photo">
+              <ImageUrlField
+                value={draft.photoUrl}
+                onChange={(url) => setDraft((d) => ({ ...d, photoUrl: url }))}
+                placeholder="Photo URL"
+              />
+            </Field>
+            <Field label="Sort order">
+              <input
+                type="number"
+                value={draft.sortOrder}
+                onChange={(e) => setDraft((d) => ({ ...d, sortOrder: Number(e.target.value) }))}
+                placeholder="lower shows first"
+                className="admin-input"
+              />
+            </Field>
             <button
               type="submit"
               disabled={createTestimonial.isPending || updateTestimonial.isPending}
@@ -1643,51 +1602,58 @@ function BlogSection() {
             {editingId ? "Edit post" : "New post"}
           </p>
           <div className="mt-5 space-y-4">
-            <input
-              required
-              value={draft.title}
-              onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-              placeholder="Title"
-              className="admin-input"
-            />
-            <input
-              required
-              value={draft.slug}
-              onChange={(e) => setDraft((d) => ({ ...d, slug: e.target.value }))}
-              placeholder="URL slug"
-              className="admin-input"
-            />
-            <textarea
-              value={draft.excerpt}
-              onChange={(e) => setDraft((d) => ({ ...d, excerpt: e.target.value }))}
-              placeholder="Excerpt"
-              rows={2}
-              className="admin-input resize-none"
-            />
-            <div>
-              <p className="mb-1.5 text-[10px] uppercase tracking-widest text-white/35">Full content</p>
+            <Field label="Title">
+              <input
+                required
+                value={draft.title}
+                onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="URL slug">
+              <input
+                required
+                value={draft.slug}
+                onChange={(e) => setDraft((d) => ({ ...d, slug: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Excerpt">
+              <textarea
+                value={draft.excerpt}
+                onChange={(e) => setDraft((d) => ({ ...d, excerpt: e.target.value }))}
+                rows={2}
+                className="admin-input resize-none"
+              />
+            </Field>
+            <Field label="Full content">
               <RichTextEditor
                 value={draft.content}
                 onChange={(html) => setDraft((d) => ({ ...d, content: html }))}
               />
-            </div>
-            <ImageUrlField
-              value={draft.coverImageUrl}
-              onChange={(url) => setDraft((d) => ({ ...d, coverImageUrl: url }))}
-              placeholder="Cover image URL"
-            />
-            <input
-              value={draft.author}
-              onChange={(e) => setDraft((d) => ({ ...d, author: e.target.value }))}
-              placeholder="Author"
-              className="admin-input"
-            />
-            <input
-              value={draft.tags}
-              onChange={(e) => setDraft((d) => ({ ...d, tags: e.target.value }))}
-              placeholder="Tags, comma-separated (e.g. Ayat, Investment)"
-              className="admin-input"
-            />
+            </Field>
+            <Field label="Cover image">
+              <ImageUrlField
+                value={draft.coverImageUrl}
+                onChange={(url) => setDraft((d) => ({ ...d, coverImageUrl: url }))}
+                placeholder="Cover image URL"
+              />
+            </Field>
+            <Field label="Author">
+              <input
+                value={draft.author}
+                onChange={(e) => setDraft((d) => ({ ...d, author: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Tags">
+              <input
+                value={draft.tags}
+                onChange={(e) => setDraft((d) => ({ ...d, tags: e.target.value }))}
+                placeholder="comma-separated, e.g. Ayat, Investment"
+                className="admin-input"
+              />
+            </Field>
             <label className="flex items-center gap-2 text-sm text-white/60">
               <input
                 type="checkbox"
@@ -1797,36 +1763,41 @@ function MarketingSection() {
         <form onSubmit={submit} className="border border-white/10 bg-[#0d1b2d] p-6">
           <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">New post</p>
           <div className="mt-5 space-y-4">
-            <input
-              required
-              value={draft.title}
-              onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-              placeholder="Title"
-              className="admin-input"
-            />
-            <textarea
-              value={draft.body}
-              onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))}
-              placeholder="Body"
-              rows={4}
-              className="admin-input resize-none"
-            />
-            <ImageUrlField
-              value={draft.mediaUrl}
-              onChange={(url) => setDraft((d) => ({ ...d, mediaUrl: url }))}
-              placeholder="Image or video URL"
-            />
+            <Field label="Title">
+              <input
+                required
+                value={draft.title}
+                onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Body">
+              <textarea
+                value={draft.body}
+                onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))}
+                rows={4}
+                className="admin-input resize-none"
+              />
+            </Field>
+            <Field label="Media">
+              <ImageUrlField
+                value={draft.mediaUrl}
+                onChange={(url) => setDraft((d) => ({ ...d, mediaUrl: url }))}
+                placeholder="Image or video URL"
+              />
+            </Field>
             {draft.mediaUrl && isVideoUrl(draft.mediaUrl) && (
               <div className="border border-white/10 p-1">
                 <VideoEmbed url={draft.mediaUrl} title="Preview" />
               </div>
             )}
-            <input
-              value={draft.campaignTag}
-              onChange={(e) => setDraft((d) => ({ ...d, campaignTag: e.target.value }))}
-              placeholder="Campaign tag"
-              className="admin-input"
-            />
+            <Field label="Campaign tag">
+              <input
+                value={draft.campaignTag}
+                onChange={(e) => setDraft((d) => ({ ...d, campaignTag: e.target.value }))}
+                className="admin-input"
+              />
+            </Field>
             <button
               type="submit"
               disabled={createPost.isPending}
