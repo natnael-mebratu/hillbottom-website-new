@@ -80,7 +80,7 @@ const testimonialsSection = () => {
 const projectChapter = (p, i) => `
 <article class="proj ${i % 2 ? "proj--flip" : ""} rv">
   <div class="proj__media zoom">
-    <a href="${p.href}" aria-label="${esc(p.name)} — ${esc(p.cta)}">
+    <a href="${p.href}" aria-label="${esc(p.name)}, ${esc(p.cta)}">
       <div class="plate plate--ar"><img src="assets/img/${PROJECT_MEDIA[i]}" alt="${esc(p.alt)}"${i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}></div>
     </a>
   </div>
@@ -100,8 +100,8 @@ const projectChapter = (p, i) => `
 </article>`;
 
 export default page({
-  title: "Hill Bottom Properties — Real Estate & Luxury Apartments in Addis Ababa, Ethiopia",
-  desc: "Luxury real estate in Addis Ababa, Ethiopia, for local and diaspora buyers. Hill Bottom Village in Ayat is complete and occupied; Urban Kaza in Kazanchis is now selling.",
+  title: "Hill Bottom Properties | Luxury Apartments in Addis Ababa",
+  desc: "Luxury real estate in Addis Ababa for local and diaspora buyers. Hill Bottom Village in Ayat is complete and occupied; Urban Kaza in Kazanchis is now selling.",
   current: "",
   path: "",
   image: "urban-kaza-dusk-v2",
@@ -159,9 +159,9 @@ ${welcome(0, WELCOME)}
   <div class="intro-editorial">
     <div class="intro-editorial__copy rv">
       <h2 class="d2">About Us</h2>
-      <p class="intro-editorial__lede">A premium Ethiopian real estate developer committed to transparency, timelines, and technical excellence — since day one.</p>
+      <p class="intro-editorial__lede">A premium Ethiopian real estate developer committed to transparency, timelines, and technical excellence, since day one.</p>
       <p>Hill Bottom Properties was founded on a simple premise: Ethiopia deserves world-class real estate delivered with absolute integrity. We saw a gap between aspiration and reality in the Ethiopian property market, and we set out to close it.</p>
-      <p>Our first completed project — Hill Bottom Village in Ayat — became a proof of concept. Buyers watched their homes rise, received progress updates at every milestone, and received their keys on time. We are now applying the same standard to Urban Kaza in the Kazanchis Diplomatic Corridor.</p>
+      <p>Our first completed project, Hill Bottom Village in Ayat, became a proof of concept. Buyers watched their homes rise, received progress updates at every milestone, and received their keys on time. We are now applying the same standard to Urban Kaza in the Kazanchis Diplomatic Corridor.</p>
       <a class="outlined-action outlined-action--dark" href="about.html">About Hill Bottom<span>${ICON.arrow}</span></a>
     </div>
     <figure class="intro-editorial__media rv"><img src="assets/img/feedback-village.webp" alt="Hill Bottom Village at Ayat" loading="lazy" decoding="async"></figure>
@@ -215,7 +215,7 @@ ${welcome(0, WELCOME)}
     <div class="head head--split rv" style="margin-bottom:clamp(56px,7vw,110px)">
       <h2 class="d2">Our Signature Developments</h2>
       <div class="head__side">
-        <p>From Ayat to Kazanchis — each Hill Bottom project is a deliberate act of community-building and architectural conviction.</p>
+        <p>From Ayat to Kazanchis: each Hill Bottom project is a deliberate act of community-building and architectural conviction.</p>
         <div style="margin-top:26px">${link("View All Projects", "projects.html")}</div>
       </div>
     </div>

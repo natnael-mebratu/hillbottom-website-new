@@ -45,7 +45,7 @@ export const CO = {
   offices: [
     { name: "Hill Bottom Properties Sales Office", role: "Sales Office", footer: true, lines: ["Hill Bottom Properties Sales Office", "Wollo Sefer, in front of Garad Building", "next to Safaricom/Ethio Telecom (ground floor)", "Addis Ababa, Ethiopia"], map: "https://maps.app.goo.gl/mp1fdXKkJUYFHSFW8" },
     { name: "Hill Bottom Village", role: "Head Office", footer: true, lines: ["Hill Bottom Properties Head Office", "Ayat Square, Addis Ababa", "Ethiopia"], map: "https://www.google.com/maps/search/?api=1&query=Ayat+Square+Addis+Ababa" },
-    { name: "Urban Kaza", role: "Project Site — Kazanchis", lines: ["Urban Kaza Construction Site", "Kazanchis, Diplomatic Corridor", "Addis Ababa, Ethiopia"], map: "https://www.google.com/maps/search/?api=1&query=Kazanchis+Addis+Ababa" },
+    { name: "Urban Kaza", role: "Project Site, Kazanchis", lines: ["Urban Kaza Construction Site", "Kazanchis, Diplomatic Corridor", "Addis Ababa, Ethiopia"], map: "https://www.google.com/maps/search/?api=1&query=Kazanchis+Addis+Ababa" },
   ],
   /* Verified against the live site's own footer links. */
   social: [
@@ -60,8 +60,8 @@ export const CO = {
    embeds — Hill Bottom Properties' Bole Sales Office, per the client's own
    Google Maps share link (place id 0x164b850045f2696f:0x57d7ad9c91d22b39). */
 export const SALES_OFFICE = {
-  name: "Hill Bottom Properties — Wollo Sefer Sales Office",
-  role: "Sales Office — Wollo Sefer",
+  name: "Hill Bottom Properties, Wollo Sefer Sales Office",
+  role: "Sales Office, Wollo Sefer",
   address: "Wollo Sefer, in front of Garad Building, next to Safaricom/Ethio Telecom building (ground floor), Addis Ababa, Ethiopia",
   lat: 8.993422306143458,
   lng: 38.775078281467486,
@@ -118,7 +118,7 @@ export const PROJECTS = [
     name: "Hill Bottom Village",
     where: "Ayat Square, Addis Ababa",
     line: "Modern luxury with a touch of Ethiopian heritage.",
-    blurb: "Three phases at Ayat Square. Block A is complete and fully occupied. Block B delivers October 2026. Phase 3 — the Commercial &amp; Recreation Center — opens January 2027.",
+    blurb: "Three phases at Ayat Square. Block A is complete and fully occupied. Block B delivers October 2026. Phase 3, the Commercial &amp; Recreation Center, opens January 2027.",
     status: "Block A Complete",
     stage: "Completed",
     pct: 62,
@@ -132,7 +132,7 @@ export const PROJECTS = [
     name: "Urban Kaza",
     where: "Kazanchis, near Addis Sport Park",
     line: "Where sophistication meets community.",
-    blurb: "98 exclusive residential apartments in Kazanchis — Addis Ababa's diplomatic corridor. Where African heritage meets cosmopolitan precision.",
+    blurb: "98 exclusive residential apartments in Kazanchis, Addis Ababa's diplomatic corridor. Where African heritage meets cosmopolitan precision.",
     status: "In Progress",
     stage: "Newly Launched",
     pct: 44,
@@ -146,7 +146,7 @@ export const PROJECTS = [
     key: "recreation-center",
     href: "projects/recreation-center.html",
     name: "Hill Bottom Commercial + Recreation",
-    where: "Ayat, Addis Ababa — Phase 3",
+    where: "Ayat, Addis Ababa (Phase 3)",
     line: "Where the community gathers.",
     blurb: "A world-class commercial and recreation center: hair salon, steam sauna, Morocco bath, swimming pool, restaurant (club house), bakery, event space, children's playground and more.",
     status: "Coming Jan 2027",
@@ -182,7 +182,7 @@ export const PORTFOLIO_LINE = [
 /* ---- brief-supplied pillars, verbatim --------------------------------- */
 export const PILLARS = [
   { n: "01", t: "Quality", d: "Built with attention to detail and lasting value." },
-  { n: "02", t: "Modern Design — Ethiopolitan", d: "Contemporary architecture designed for modern lifestyles." },
+  { n: "02", t: "Modern Design: Ethiopolitan", d: "Contemporary architecture designed for modern lifestyles." },
   { n: "03", t: "Prime Locations", d: "Strategically located properties in Addis Ababa." },
   { n: "04", t: "Customer Commitment", d: "From purchase to delivery, we put our customers first." },
   { n: "05", t: "Investment Value", d: "Properties designed for both living and long-term value." },
@@ -190,7 +190,7 @@ export const PILLARS = [
 
 export const WELCOME = {
   title: "We successfully delivered our Ayat project.",
-  body: "Now, discover our newest premium residence in Kazanchis — Urban Kaza.",
+  body: "Now, discover our newest premium residence in Kazanchis, Urban Kaza.",
   yes: "Discover Urban Kaza",
   no: "Not now",
   yesHref: "projects/urban-kaza.html",
@@ -308,7 +308,7 @@ export const RESERVATION_BANKS = [
 
 export const KAZA_CONTEXT = [
   { t: "UNECA", d: "The global nerve center of Africa." },
-  { t: "Addis Sport Park", d: "6 Hectares — 25+ World-Class Facilities." },
+  { t: "Addis Sport Park", d: "6 Hectares, 25+ World-Class Facilities." },
   { t: "International Hotels", d: "7 international hotels within 400 meters, including Radisson Blu and InterContinental." },
   { t: "Kazanchis Aquarium", d: "A nearby family attraction in the Kazanchis area." },
 ];
@@ -353,7 +353,7 @@ export const VILLAGE_P1 = [
   "High-speed elevator access",
 ];
 export const VILLAGE_P2 = [
-  "Expanded unit count — more variety",
+  "Expanded unit count, more variety",
   "Enhanced amenity package",
   "Improved parking and traffic flow",
   "Modern lobby redesign",
@@ -369,25 +369,25 @@ export const REC_FACILITIES = [
 ];
 
 export const REC_GALLERY = [
-  { img: "block-c-01", cap: "Block C — evening street arrival" },
-  { img: "block-c-02", cap: "Block C — daytime street arrival" },
-  { img: "block-c-03", cap: "Community plaza — evening aerial" },
-  { img: "block-c-04", cap: "Community plaza — daytime aerial" },
-  { img: "block-c-05", cap: "Garden terrace — evening" },
-  { img: "block-c-06", cap: "Garden terrace — daytime" },
-  { img: "block-c-07", cap: "Roof terrace — daytime" },
-  { img: "block-c-08", cap: "Roof terrace — evening" },
+  { img: "block-c-01", cap: "Block C · evening street arrival" },
+  { img: "block-c-02", cap: "Block C · daytime street arrival" },
+  { img: "block-c-03", cap: "Community plaza · evening aerial" },
+  { img: "block-c-04", cap: "Community plaza · daytime aerial" },
+  { img: "block-c-05", cap: "Garden terrace · evening" },
+  { img: "block-c-06", cap: "Garden terrace · daytime" },
+  { img: "block-c-07", cap: "Roof terrace · daytime" },
+  { img: "block-c-08", cap: "Roof terrace · evening" },
   { img: "block-c-09", cap: "Landscaped community garden" },
   { img: "block-c-10", cap: "Plaza and café frontage" },
-  { img: "block-c-11", cap: "Retail frontage — evening" },
-  { img: "block-c-12", cap: "Retail frontage — night" },
+  { img: "block-c-11", cap: "Retail frontage · evening" },
+  { img: "block-c-12", cap: "Retail frontage · night" },
 ];
 
 /* ---- process ---------------------------------------------------------- */
 export const PROCESS = [
   { t: "Unit Shortlist", d: "Choose a project and request brochures, floor plans, and starting prices via email or WhatsApp. Our sales team responds within 24 hours on business days." },
-  { t: "Virtual Tour + Documentation", d: "Review detailed floor plans with dimensions and high-quality interior/exterior photography. Confirm what is included in the unit — finish level, building features, and parking." },
-  { t: "Payment Plan Agreement", d: "We confirm the full payment plan in writing — milestones tied to actual construction progress, not arbitrary dates. Review with your independent attorney before signing." },
+  { t: "Virtual Tour + Documentation", d: "Review detailed floor plans with dimensions and high-quality interior/exterior photography. Confirm what is included in the unit: finish level, building features, and parking." },
+  { t: "Payment Plan Agreement", d: "We confirm the full payment plan in writing: milestones tied to actual construction progress, not arbitrary dates. Review with your independent attorney before signing." },
   { t: "Construction Progress Updates", d: "Receive dated photo and video updates at every construction milestone. You can request additional walkthroughs via video call at any stage." },
   { t: "Handover + Key Collection", d: "Conduct a thorough unit inspection before signing the handover document. Title deed (Yidir) transfer is completed within the agreed timeframe after final payment." },
 ];
@@ -396,7 +396,7 @@ export const VALUES = [
   { t: "Registered Developer", d: "Hill Bottom Properties is a licensed real estate developer in Ethiopia with a verifiable track record of completed projects." },
   { t: "Delivered Proof", d: "Hill Bottom Village Apartments in Ayat are completed and occupied. Visit our delivered project before deciding on Urban Kaza." },
   { t: "Transparent Contracts", d: "All sales agreements include explicit delivery timelines, milestone-linked payment schedules, and remedies if timelines are missed." },
-  { t: "Independent Legal Support", d: "We encourage — and accommodate — independent legal review of all contracts before signing. This is a major purchase. Take the time." },
+  { t: "Independent Legal Support", d: "We encourage, and accommodate, independent legal review of all contracts before signing. This is a major purchase. Take the time." },
   { t: "Bank-Ready Documentation", d: "All project documentation is structured to support bank financing applications and foreign currency transactions." },
   { t: "US-Based Representatives", d: "Diaspora buyers in the United States and UK can speak with our local representatives in their timezone before committing." },
 ];
@@ -438,7 +438,7 @@ export const SISTER_COMPANIES = [
     name: "Hill Bottom Recreation",
     img: "recreation-gym",
     tagline: "A sanctuary for fitness, relaxation, and connection.",
-    about: "Here we introduce our signature Recreational Section, a holistic wellness and lifestyle destination designed to nurture body, mind, and community. Nestled in a verdant enclave of Addis Ababa, this purpose-built facility extends our legacy of crafting mixed-use environments that seamlessly blend premium amenities with public benefit — offering residents and members a sanctuary for fitness, relaxation, and social connection.",
+    about: "Here we introduce our signature Recreational Section, a holistic wellness and lifestyle destination designed to nurture body, mind, and community. Nestled in a verdant enclave of Addis Ababa, this purpose-built facility extends our legacy of crafting mixed-use environments that seamlessly blend premium amenities with public benefit, offering residents and members a sanctuary for fitness, relaxation, and social connection.",
     contact: { email: "", phone: "", address: "Lemi-Kura, Addis Ababa" },
   },
   {
@@ -448,7 +448,7 @@ export const SISTER_COMPANIES = [
     logoLight: true,
     tagline: "Creating lasting wealth, driving national progress.",
     about: "Moabé Developers PLC is a real estate development and investment firm dedicated to creating lasting wealth for clients while driving national progress. Guided by integrity and a customer-first ethos, we serve as a reliable partner to premium and emerging investors, small and medium-sized enterprises, and communities in search of sustainable property solutions.",
-    mission: "By blending robust financial performance with projects that advance the public good — such as affordable housing, state-of-the-art industrial parks, and key infrastructure developments — we deliver meaningful returns and foster broader economic growth. Throughout our portfolio, you'll find a steadfast commitment to ethical conduct, full transparency, and a genuine passion for building vibrant communities and empowering our investors.",
+    mission: "By blending robust financial performance with projects that advance the public good (such as affordable housing, state-of-the-art industrial parks, and key infrastructure developments), we deliver meaningful returns and foster broader economic growth. Throughout our portfolio, you'll find a steadfast commitment to ethical conduct, full transparency, and a genuine passion for building vibrant communities and empowering our investors.",
     contact: { email: "", phone: "", address: "Addis Ababa, Ethiopia" },
   },
   {
@@ -469,7 +469,7 @@ export const INTEREST = [
 
 export const VR_TOURS = [
   { name: "Urban Kaza", where: "Kazanchis, near Addis Sport Park", img: "urban-kaza-ext-v2", status: "In Progress",
-    d: "Walk every floor, amenity, and living space in full 360° — the lobby, the residential levels, and the rooftop." },
+    d: "Walk every floor, amenity, and living space in full 360°: the lobby, the residential levels, and the rooftop." },
   { name: "Hill Bottom Village", where: "Ayat Square, Addis Ababa", img: "block-c-10", status: "Block A Complete",
     d: "Step inside the completed, occupied Phase 1 apartments before you visit in person." },
 ];
@@ -480,9 +480,9 @@ export const VR_TOURS = [
 export const REMOTE_JOURNEY = [
   { t: "Pick your unit + request floor plans", d: "Browse our portfolio online and download the brochure. Shortlist your preferred unit type remotely with our full floor plan library." },
   { t: "Virtual tour & Q&A session", d: "Schedule a live video call or virtual site tour. Our team answers questions with live walkthroughs, site videos, and sample apartments." },
-  { t: "Transparent payment plan confirmed", d: "We share a full written pricing breakdown — every cost itemized. Payment milestones tied to verified construction progress only." },
+  { t: "Transparent payment plan confirmed", d: "We share a full written pricing breakdown: every cost itemized. Payment milestones tied to verified construction progress only." },
   { t: "Progress updates at every milestone", d: "Dated photos and video of every construction milestone delivered to you. Request additional walkthroughs at any stage." },
-  { t: "Handover & key collection", d: "Full legal support for title transfer and key collection. We walk you through every step — whether you collect in person or via representative." },
+  { t: "Handover & key collection", d: "Full legal support for title transfer and key collection. We walk you through every step, whether you collect in person or via representative." },
 ];
 
 export const REMOTE_SUPPORT = [
@@ -493,12 +493,12 @@ export const REMOTE_SUPPORT = [
 
 export const REMOTE_FAQ = [
   { q: "Can I buy remotely without visiting Ethiopia?", a: "Yes. Our remote purchase flow is specifically designed for diaspora buyers: floor plan review, virtual tours, written confirmations at every step, and WhatsApp communication throughout. Many of our buyers have purchased from the US, UK, and Europe without an in-person visit prior to handover." },
-  { q: "How do payment plans work for overseas buyers?", a: "Payment plans are tied to verified construction milestones — not arbitrary dates. We provide a full written breakdown showing exactly which payment corresponds to which construction stage. Payments are made in Ethiopian Birr, and we can guide you through the international transfer process." },
-  { q: "What legal protections do I have as an international buyer?", a: "All contracts are drafted by qualified Ethiopian legal professionals with provisions specifically protecting international buyers. We encourage — and accommodate — independent legal review before signing. The purchase agreement includes explicit delivery timelines and remedies." },
-  { q: "How do I verify Hill Bottom is a legitimate developer?", a: "Hill Bottom Properties is a registered Ethiopian developer with a completed, occupied project — Hill Bottom Village Apartments in Ayat. We encourage prospective buyers to visit this completed project and speak with current residents before committing to Urban Kaza." },
+  { q: "How do payment plans work for overseas buyers?", a: "Payment plans are tied to verified construction milestones, not arbitrary dates. We provide a full written breakdown showing exactly which payment corresponds to which construction stage. Payments are made in Ethiopian Birr, and we can guide you through the international transfer process." },
+  { q: "What legal protections do I have as an international buyer?", a: "All contracts are drafted by qualified Ethiopian legal professionals with provisions specifically protecting international buyers. We encourage, and accommodate, independent legal review before signing. The purchase agreement includes explicit delivery timelines and remedies." },
+  { q: "How do I verify Hill Bottom is a legitimate developer?", a: "Hill Bottom Properties is a registered Ethiopian developer with a completed, occupied project, Hill Bottom Village Apartments in Ayat. We encourage prospective buyers to visit this completed project and speak with current residents before committing to Urban Kaza." },
   { q: "Can I get pricing in USD?", a: "All transactions are denominated in Ethiopian Birr. We provide USD equivalents at current exchange rates for reference, but the contract price is in Birr. Many diaspora buyers convert foreign currency at each milestone payment, which can provide currency-hedging benefits over time." },
   { q: "Do you have representatives outside Ethiopia?", a: "We have authorized sales representatives available in major US and European cities for in-person or video consultations in your timezone. Contact our main sales team via WhatsApp to be connected with the representative nearest you." },
-  { q: "What happens during construction — how will I stay informed?", a: "You receive dated construction progress updates — photos and video — at every major milestone. You can request additional video walkthroughs at any stage. Our construction progress page is also publicly accessible so you can monitor the project in real time." },
+  { q: "What happens during construction: how will I stay informed?", a: "You receive dated construction progress updates, photos and video, at every major milestone. You can request additional video walkthroughs at any stage. Our construction progress page is also publicly accessible so you can monitor the project in real time." },
 ];
 
 /* ---- Construction updates (audit §14) -----------------------------------
@@ -506,8 +506,8 @@ export const REMOTE_FAQ = [
    or verified completion percentage exists yet, so none is shown. */
 export const CONSTRUCTION = [
   { key: "urban-kaza", name: "Urban Kaza", where: "Kazanchis, near Addis Sport Park", stage: "Superstructure in progress", milestone: "3 Years", amenities: ["GYM", "Sora Sky Bar", "Restaurant", "Tona Coffee"], img: "urban-kaza-ext-v2", href: "projects/urban-kaza.html", status: "In Progress" },
-  { key: "hillbottom-village", name: "Hill Bottom Village — Block B", where: "Ayat Square, Addis Ababa", stage: "In construction", milestone: "Jan 2027", amenities: ["Restaurant", "Cafe", "Playground", "Swimming Pool", "GYM", "Sauna"], img: "block-c-10", href: "projects/hillbottom-village.html", status: "Block A Complete" },
-  { key: "recreation-center", name: "Commercial + Recreation Centre", where: "Ayat, Addis Ababa — Phase 3", stage: "Begins after Block B handover", milestone: "Opening January 2027", img: "block-c-01", href: "projects/recreation-center.html", status: "Coming Jan 2027" },
+  { key: "hillbottom-village", name: "Hill Bottom Village: Block B", where: "Ayat Square, Addis Ababa", stage: "In construction", milestone: "Jan 2027", amenities: ["Restaurant", "Cafe", "Playground", "Swimming Pool", "GYM", "Sauna"], img: "block-c-10", href: "projects/hillbottom-village.html", status: "Block A Complete" },
+  { key: "recreation-center", name: "Commercial + Recreation Centre", where: "Ayat, Addis Ababa (Phase 3)", stage: "Begins after Block B handover", milestone: "Opening January 2027", img: "block-c-01", href: "projects/recreation-center.html", status: "Coming Jan 2027" },
 ].map((c) => {
   const live = mergeLiveProject(c.key);
   if (!live) return c;

@@ -181,7 +181,7 @@ const STAGES = [
 ];
 
 out["projects.html"] = page({
-  title: "Real Estate Projects in Addis Ababa — Hill Bottom Properties",
+  title: "Real Estate Projects in Addis Ababa | Hill Bottom",
   desc: "Hill Bottom Village in Ayat, Urban Kaza in Kazanchis, and the Commercial + Recreation Center. What is complete, what is building, and what opens next.",
   current: "projects.html",
   path: "projects.html",
@@ -190,7 +190,7 @@ out["projects.html"] = page({
   body: `
 ${pageHero(0, {
   title: "Our Projects",
-  sub: "From Ayat to Kazanchis — each Hill Bottom project is a deliberate act of community-building and architectural conviction.",
+  sub: "From Ayat to Kazanchis: each Hill Bottom project is a deliberate act of community-building and architectural conviction.",
   imgName: "urban-kaza-ext-v2",
   alt: "Urban Kaza exterior, Kazanchis",
   stations: [],
@@ -208,13 +208,13 @@ ${STAGES.map((stage) => {
       <span class="project-stage-chip">${esc(stage.note)}</span>
       <h3 class="d3">${esc(p.name)}</h3>
       <p class="mark">${esc(p.where)}</p>
-      <p class="body">${esc(p.line)} Details are not published yet — register interest and we will contact you when this project is released.</p>
+      <p class="body">${esc(p.line)} Details are not published yet; register interest and we will contact you when this project is released.</p>
       ${alt(p.pct, p.status)}
       ${link("Register Interest", "contact.html")}
     </div>` : `
     <article class="proj ${i % 2 ? "proj--flip" : ""} rv" id="${esc(p.key)}">
       <div class="proj__media zoom">
-        <a href="${p.href}" aria-label="${esc(p.name)} — ${esc(p.cta)}">${plate(p.img, p.alt, { ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</a>
+        <a href="${p.href}" aria-label="${esc(p.name)}, ${esc(p.cta)}">${plate(p.img, p.alt, { ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</a>
       </div>
       <div class="proj__body">
         <span class="project-stage-chip">${esc(stage.note)}</span>
@@ -263,7 +263,7 @@ out["projects/urban-kaza.html"] = page({
   path: "projects/urban-kaza.html",
   image: "urban-kaza-dusk-v2",
   bodyClass: "urban-kaza-page",
-  title: "Urban Kaza — Apartments for Sale in Kazanchis, Addis Ababa",
+  title: "Urban Kaza | Apartments for Sale in Kazanchis",
   desc: "98 exclusive residential apartments for sale in Kazanchis, near Addis Sport Park. Where sophistication meets community. From 135,000 ETB per sqm.",
   body: `
 
@@ -273,7 +273,7 @@ ${ukIntro()}
   <span class="hero__veil"></span>
   <div class="wrap hero__in">
     <div class="hero__stage">
-      <div class="uk-hero__brand" role="img" aria-label="Urban Kaza — living, activated">
+      <div class="uk-hero__brand" role="img" aria-label="Urban Kaza: living, activated">
         <img src="../assets/img/urban-kaza-lockup-official.svg" alt="" aria-hidden="true">
       </div>
       <h1 class="d1">Urban Kaza</h1>
@@ -311,7 +311,7 @@ ${ukIntro()}
   <div class="wrap uk-location__head">
     <div class="head head--split rv">
       <h2 class="d2">Kazanchis · Addis Sport Park</h2>
-      <div class="head__side"><p>Urban Kaza sits steps from Addis Sport Park — the city's premier 6-hectare wellness and athletics complex — in the heart of the Kazanchis Diplomatic Corridor.</p></div>
+      <div class="head__side"><p>Urban Kaza sits steps from Addis Sport Park, the city's premier 6-hectare wellness and athletics complex, in the heart of the Kazanchis Diplomatic Corridor.</p></div>
     </div>
   </div>
   <div class="uk-map-stage rv" data-uk-map>
@@ -354,7 +354,7 @@ ${ukIntro()}
     <div class="head head--split rv" style="margin-bottom:clamp(28px,3vw,44px)">
       <h2 class="d2">Floor Plans</h2>
       <div class="head__side">
-        <p>Seven complete residence configurations — one and two bedroom layouts across floors 2F–15F. Every published area is visible below.</p>
+        <p>Seven complete residence configurations, one and two bedroom layouts across floors 2F–15F. Every published area is visible below.</p>
         <div style="margin-top:22px">${btn("Request Full Floor Plans", "contact.html#book", { d: 1, icon: "doc" })}</div>
       </div>
     </div>
@@ -382,7 +382,7 @@ ${ukIntro()}
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(30px,3.5vw,48px)">
       <h2 class="d2">We don't sell renders. We sell execution.</h2>
-      <div class="head__side"><p>Urban Kaza is backed by Hill Bottom Properties — a name synonymous with premium delivery and unmatched velocity in Ethiopia.</p></div>
+      <div class="head__side"><p>Urban Kaza is backed by Hill Bottom Properties, a name synonymous with premium delivery and unmatched velocity in Ethiopia.</p></div>
     </div>
     ${facts([
       { k: "Price", v: "From 135,000 ETB/sqm", n: "Flexible payment plans. Diaspora-friendly process." },
@@ -405,7 +405,7 @@ out["projects/hillbottom-village.html"] = page({
   d: 1, current: "projects.html",
   path: "projects/hillbottom-village.html",
   image: "hero-hillbottom-1400",
-  title: "Hill Bottom Village — Apartments in Ayat, Addis Ababa",
+  title: "Hill Bottom Village | Apartments in Ayat, Addis Ababa",
   desc: "Phase 1 complete and fully occupied. Block B delivers October 2026. Phase 3 opens January 2027. Ayat Square, Addis Ababa.",
   bodyClass: "village-page",
   body: `
@@ -420,7 +420,7 @@ ${pageHero(1, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(32px,4vw,52px)">
       <h2 class="d2">The Completed Community</h2>
-      <div class="head__side"><p>Hill Bottom Village Phase 1 is complete and fully occupied. Residents enjoy a premium gated lifestyle in Ayat — one of Addis Ababa's most desirable neighbourhoods. Our Phase 1 delivery is the clearest proof of our commitment.</p></div>
+      <div class="head__side"><p>Hill Bottom Village Phase 1 is complete and fully occupied. Residents enjoy a premium gated lifestyle in Ayat, one of Addis Ababa's most desirable neighbourhoods. Our Phase 1 delivery is the clearest proof of our commitment.</p></div>
     </div>
     <div class="proj rv">
       <div class="proj__media">${plate("hillbottom-interior", "Hill Bottom Village Phase 1 interior", { d: 1, ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</div>
@@ -437,8 +437,8 @@ ${pageHero(1, {
 <section class="ch ch--abyss pad">
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(32px,4vw,52px)">
-      <h2 class="d2">Block B — In Progress</h2>
-      <div class="head__side"><p>Block B builds on everything we learned from Block A — more units, enhanced amenities, and the same uncompromising quality. Expected completion: October 2026. Secure your unit now.</p></div>
+      <h2 class="d2">Block B: In Progress</h2>
+      <div class="head__side"><p>Block B builds on everything we learned from Block A: more units, enhanced amenities, and the same uncompromising quality. Expected completion: October 2026. Secure your unit now.</p></div>
     </div>
     <div class="proj proj--flip rv">
       <div class="proj__media">${plate("recreation-hub", "Hill Bottom Village Block B", { d: 1, ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</div>
@@ -461,7 +461,7 @@ ${pageHero(1, {
     <div class="proj rv">
       <div class="proj__media zoom"><a href="recreation-center.html">${plate("block-c-03", "Hill Bottom Commercial + Recreation Center plaza", { d: 1, ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</a></div>
       <div class="proj__body">
-        <p class="body">Phase 3 completes the Hill Bottom Village masterplan — creating a self-contained community with everything residents need within walking distance.</p>
+        <p class="body">Phase 3 completes the Hill Bottom Village masterplan, creating a self-contained community with everything residents need within walking distance.</p>
         ${projectFeatureGrid(REC_FACILITIES.slice(0, 6), "project-feature-grid--phase3")}
         ${link("View Recreation Center", "./recreation-center.html", { d: 1 })}
       </div>
@@ -473,7 +473,7 @@ ${pageHero(1, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(30px,3.5vw,48px)">
       <h2 class="d2">Ayat Square · Addis Ababa</h2>
-      <div class="head__side"><p>Hill Bottom Village sits at Ayat Square — a well-established, fast-growing residential district on the eastern edge of Addis Ababa.</p></div>
+      <div class="head__side"><p>Hill Bottom Village sits at Ayat Square, a well-established, fast-growing residential district on the eastern edge of Addis Ababa.</p></div>
     </div>
     <div class="project-location rv">
       <div class="project-location__map">${googleMapEmbed(CONTACT_LOCATIONS[0].lat, CONTACT_LOCATIONS[0].lng, "Google Maps view of Hill Bottom Village, Ayat Square")}</div>
@@ -502,10 +502,10 @@ ${pageHero(1, {
 
 
 const REC_ZONES = [
-  { id: "arrival", name: "Arrival", shots: [["rec-reception-02", "Reception — The Body"], ["rec-reception-01", "Reception desk"]] },
-  { id: "beauty", name: "Salon & Beauty", shots: [["rec-salon-02", "Hair salon — styling stations"], ["rec-salon-03", "Hair salon — wash lounge"], ["rec-salon-04", "Hair salon — styling suite"], ["rec-salon-05", "Hair salon — twin stations"], ["rec-salon-01", "Hair salon — styling station"], ["rec-nails-02", "Nail studio"], ["rec-nails-01", "Nail studio and pedicure lounge"]] },
-  { id: "wellness", name: "Spa & Wellness", shots: [["rec-spa-01", "Spa — relaxation lounge"], ["rec-spa-02", "Spa — daybed lounge"], ["rec-spa-03", "Spa — treatment room"]] },
-  { id: "fitness", name: "Fitness", shots: [["rec-gym-03", "Fitness studio — strength zone"], ["rec-gym-01", "Fitness studio — cardio floor"], ["rec-gym-02", "Fitness studio — treadmill run"]] },
+  { id: "arrival", name: "Arrival", shots: [["rec-reception-02", "Reception, the Body"], ["rec-reception-01", "Reception desk"]] },
+  { id: "beauty", name: "Salon & Beauty", shots: [["rec-salon-02", "Hair salon, styling stations"], ["rec-salon-03", "Hair salon, wash lounge"], ["rec-salon-04", "Hair salon, styling suite"], ["rec-salon-05", "Hair salon, twin stations"], ["rec-salon-01", "Hair salon, styling station"], ["rec-nails-02", "Nail studio"], ["rec-nails-01", "Nail studio and pedicure lounge"]] },
+  { id: "wellness", name: "Spa & Wellness", shots: [["rec-spa-01", "Spa, relaxation lounge"], ["rec-spa-02", "Spa, daybed lounge"], ["rec-spa-03", "Spa, treatment room"]] },
+  { id: "fitness", name: "Fitness", shots: [["rec-gym-03", "Fitness studio, strength zone"], ["rec-gym-01", "Fitness studio, cardio floor"], ["rec-gym-02", "Fitness studio, treadmill run"]] },
   { id: "pool", name: "Pool Deck", shots: [["rec-pool", "Swimming pool deck"]] },
 ];
 const recInside = (d) => {
@@ -517,7 +517,7 @@ const recInside = (d) => {
   <div class="wrap">
     <div class="head head--split rv">
       <h2 class="d2">Step Inside</h2>
-      <div class="head__side"><p>From the reception to the pool deck — ${total} interior renders of the beauty, wellness, and fitness floors.</p></div>
+      <div class="head__side"><p>From the reception to the pool deck: ${total} interior renders of the beauty, wellness, and fitness floors.</p></div>
     </div>
     <div class="rec-zones rv" data-zones>
       <div class="rec-zones__tabs" role="tablist" aria-label="Interior zones">
@@ -571,7 +571,7 @@ out["projects/recreation-center.html"] = page({
   d: 1, current: "projects.html",
   path: "projects/recreation-center.html",
   image: "recreation-hub-1400",
-  title: "Commercial + Recreation Center, Ayat — Hill Bottom Properties",
+  title: "Commercial + Recreation Center, Ayat | Hill Bottom",
   desc: "Phase 3 of Hill Bottom Village. A world-class commercial and community destination at Ayat Square, opening January 2027.",
   bodyClass: "recreation-page",
   body: `
@@ -591,7 +591,7 @@ ${pageHero(1, {
       <p class="mark mark--accent">Phase 3 · Hill Bottom Village</p>
       <h2 class="d2">Where the Community Gathers</h2>
       <p class="body">Phase 3 completes the Hill Bottom Village masterplan with a considered mix of wellness, dining, retail, and recreation at Ayat Square.</p>
-      <p class="body">Designed for the rhythm of a full day — from morning coffee and focused work to family time, dinner, and evening events.</p>
+      <p class="body">Designed for the rhythm of a full day, from morning coffee and focused work to family time, dinner, and evening events.</p>
       <div class="rec-intro__facts">
         <span><b>11</b><small>Curated facilities</small></span>
         <span><b>Jan 2027</b><small>Target opening</small></span>
@@ -632,7 +632,7 @@ out["vr-tours.html"] = page({
   current: "vr-tours.html",
   path: "vr-tours.html",
   image: "urban-kaza-dusk-v2",
-  title: "Virtual Tours — Hill Bottom Properties, Addis Ababa",
+  title: "Virtual Tours | Hill Bottom Properties, Addis Ababa",
   desc: "Explore Urban Kaza and Hill Bottom Village in full 360°. Virtual tours for buyers in Addis Ababa and the diaspora worldwide.",
   body: `
 ${pageHero(0, {
@@ -692,13 +692,13 @@ out["about.html"] = page({
   current: "about.html",
   path: "about.html",
   image: "about-residents-lifestyle",
-  title: "About Us — Hill Bottom Properties, Real Estate Developer in Ethiopia",
-  desc: "A premium Ethiopian real estate developer committed to transparency, timelines, and technical excellence — since day one.",
+  title: "About Us | Hill Bottom, Real Estate Developer in Ethiopia",
+  desc: "A premium Ethiopian real estate developer committed to transparency, timelines, and technical excellence, since day one.",
   bodyClass: "about-page",
   body: `
 ${pageHero(0, {
   title: "Who We Are",
-  sub: "A premium Ethiopian real estate developer committed to transparency, timelines, and technical excellence — since day one.",
+  sub: "A premium Ethiopian real estate developer committed to transparency, timelines, and technical excellence, since day one.",
   imgName: "hillbottom-aerial-hero", alt: "Aerial rendering of Hill Bottom developments in Addis Ababa",
   stations: [
     { k: "Delivered", v: "Block A, Ayat", n: "Complete and fully occupied" },
@@ -712,12 +712,12 @@ ${pageHero(0, {
   <span class="about-community__veil" aria-hidden="true"></span>
   <div class="wrap">
     <div class="about-community__head rv">
-      <h2 class="d2">Building more than buildings — building community.</h2>
+      <h2 class="d2">Building more than buildings. Building community.</h2>
       <p class="about-community__tagline">We make dream lifestyles a reality.</p>
     </div>
     <div class="about-community__copy rv">
       <p class="body">Hill Bottom Properties was founded on a simple premise: Ethiopia deserves world-class real estate delivered with absolute integrity. We saw a gap between aspiration and reality in the Ethiopian property market, and we set out to close it.</p>
-      <p class="body">Our first completed project — Hill Bottom Village in Ayat — became a proof of concept. Buyers watched their homes rise, received progress updates at every milestone, and received their keys on time. We are now applying the same standard to Urban Kaza in the Kazanchis Diplomatic Corridor.</p>
+      <p class="body">Our first completed project, Hill Bottom Village in Ayat, became a proof of concept. Buyers watched their homes rise, received progress updates at every milestone, and received their keys on time. We are now applying the same standard to Urban Kaza in the Kazanchis Diplomatic Corridor.</p>
     </div>
   </div>
 </section>
@@ -726,7 +726,7 @@ ${pageHero(0, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(36px,4vw,60px)">
       <h2 class="d2">What We Stand For</h2>
-      <div class="head__side"><p>We understand that for a purchase of this magnitude, trust is not requested — it is earned. Here is the evidence.</p></div>
+      <div class="head__side"><p>We understand that for a purchase of this magnitude, trust is not requested; it is earned. Here is the evidence.</p></div>
     </div>
     ${featureGrid(VALUES, FEATURE_ICONS, "feature-grid--dark")}
   </div>
@@ -746,7 +746,7 @@ ${pageHero(0, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(32px,4vw,52px)">
       <h2 class="d2">How It Works</h2>
-      <div class="head__side"><p>From first inquiry to key handover — a clear, transparent process designed to reduce uncertainty and build trust at every stage.</p></div>
+      <div class="head__side"><p>From first inquiry to key handover, a clear, transparent process designed to reduce uncertainty and build trust at every stage.</p></div>
     </div>
     ${featureGrid(PROCESS, FEATURE_ICONS)}
   </div>
@@ -806,7 +806,7 @@ out["team.html"] = page({
   path: "team.html",
   bodyClass: "team-page",
   image: "team-group-award",
-  title: "Our Team — Hill Bottom Properties",
+  title: "Our Team | Hill Bottom Properties",
   desc: "The people behind Hill Bottom Properties: leadership, design and construction, and client relations for local and diaspora buyers.",
   body: `
 ${pageHero(0, {
@@ -858,12 +858,12 @@ out["news.html"] = page({
   path: "news.html",
   image: "kaza-cafe-01-1400",
   bodyClass: "news-page",
-  title: "Real Estate Insights in Ethiopia — Hill Bottom Properties",
-  desc: "Expert guides, investment analysis, and market insights — written for buyers, investors, and the Ethiopian diaspora.",
+  title: "Real Estate Insights in Ethiopia | Hill Bottom",
+  desc: "Expert guides, investment analysis, and market insights, written for buyers, investors, and the Ethiopian diaspora.",
   body: `
 ${pageHero(0, {
   title: "News & Stories",
-  sub: "Expert guides, investment analysis, and market insights — written for buyers, investors, and the Ethiopian diaspora.",
+  sub: "Expert guides, investment analysis, and market insights, written for buyers, investors, and the Ethiopian diaspora.",
   imgName: "kaza-cafe-01", alt: "Urban Kaza café and reception",
 })}
 
@@ -874,7 +874,7 @@ ${pageHero(0, {
       <div class="head__side"><p>Guides, analysis, and project milestones from the Hill Bottom team.</p></div>
     </div>
     <div class="grid grid--3">
-      ${POSTS.length === 0 ? `<p class="body">No posts yet — check back soon.</p>` : POSTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map((p) => `
+      ${POSTS.length === 0 ? `<p class="body">No posts yet, check back soon.</p>` : POSTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map((p) => `
       <a class="story zoom rv" href="news/${p.slug}.html">
         ${coverImg(p, { ar: "ar", sizes: "(min-width:900px) 30vw, 100vw" })}
         <p class="mark">${fmtDate(p.date)} · ${esc(p.readTime)}</p>
@@ -887,7 +887,7 @@ ${pageHero(0, {
 
 ${ctaBand(0, {
   title: "Ready to take the next step?",
-  body: "Our sales team can walk you through pricing, floor plans, and the full buying process — in your timezone.",
+  body: "Our sales team can walk you through pricing, floor plans, and the full buying process, in your timezone.",
   primary: "Explore Projects", primaryHref: "projects.html",
   secondary: "Contact Sales", secondaryHref: "contact.html",
   tone: "ch--paper-2",
@@ -920,7 +920,7 @@ for (const p of POSTS) {
     d: 1, current: "news.html",
     path: `news/${p.slug}.html`,
     image: `${DEFAULT_COVER_ASSET}-1400`,
-    title: `${p.title} — Hill Bottom Properties`,
+    title: `${p.title} | Hill Bottom Properties`,
     desc: p.excerpt,
     bodyClass: "article-page",
     body: `
@@ -946,7 +946,7 @@ ${pageHero(1, {
     <article class="prose article-prose rv">
     ${["roi-of-buying-in-addis","how-to-buy-real-estate-in-ethiopia","how-does-real-estate-in-ethiopia-really-work","how-reliable-are-real-estates-in-ethiopia"].includes(p.slug) ? `
     <aside class="article-notice rv">
-      <p><b>Legal and financial review pending.</b> This article discusses ownership, payment mechanics or investment returns. Figures and legal statements have not yet been reviewed by a qualified Ethiopian attorney, and are published here as general information only — not individual legal or investment advice.</p>
+      <p><b>Legal and financial review pending.</b> This article discusses ownership, payment mechanics or investment returns. Figures and legal statements have not yet been reviewed by a qualified Ethiopian attorney, and are published here as general information only, not individual legal or investment advice.</p>
       <dl>
         <div><dt>Last legally reviewed</dt><dd>Not yet reviewed</dd></div>
         <div><dt>Reviewed by</dt><dd>To be appointed</dd></div>
@@ -978,7 +978,7 @@ ${pageHero(1, {
 
 ${ctaBand(1, {
   title: "Ready to take the next step?",
-  body: "Our sales team can walk you through pricing, floor plans, and the full buying process — in your timezone.",
+  body: "Our sales team can walk you through pricing, floor plans, and the full buying process, in your timezone.",
   primary: "Contact Sales", primaryHref: "contact.html",
   secondary: "Explore Projects", secondaryHref: "projects.html",
 })}
@@ -991,7 +991,7 @@ out["contact.html"] = page({
   current: "contact.html",
   path: "contact.html",
   image: "hero-hillbottom-1400",
-  title: "Contact Us — Hill Bottom Properties, Addis Ababa",
+  title: "Contact Us | Hill Bottom Properties, Addis Ababa",
   desc: "Speak to the Hill Bottom sales team. WhatsApp, direct line, short code 9508, or book a visit to the Ayat and Kazanchis sales offices.",
   bodyClass: "contact-page",
   body: `
@@ -1046,7 +1046,7 @@ ${pageHero(0, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(36px,4vw,56px)">
       <h2 class="d2">Where to Find Us</h2>
-      <div class="head__side"><p>Visit our sales office in person — the Urban Kaza Sales Gallery in the Kazanchis Diplomatic Corridor.</p></div>
+      <div class="head__side"><p>Visit our sales office in person, the Urban Kaza Sales Gallery in the Kazanchis Diplomatic Corridor.</p></div>
     </div>
     <div class="contact-map rv" data-contact-map>
       <div class="contact-map__canvas">

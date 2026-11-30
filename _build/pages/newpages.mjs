@@ -72,14 +72,14 @@ out["buying-from-abroad.html"] = page({
   current: "buying-from-abroad.html",
   path: "buying-from-abroad.html",
   image: "kaza-members-01",
-  title: "Buying Property in Ethiopia from Abroad — Hill Bottom Properties",
-  desc: "Buy a Hill Bottom residence in Addis Ababa from anywhere. Remote purchase process, virtual tours, written confirmations, milestone-linked payments and legal support for the Ethiopian diaspora and international buyers.",
+  title: "Buying Property in Ethiopia from Abroad | Hill Bottom",
+  desc: "Buy a Hill Bottom residence in Addis Ababa from anywhere. Virtual tours, written confirmations, and milestone-linked payments for diaspora and international buyers.",
   bodyClass: "buying-abroad-page",
   head: REMOTE_FAQ_JSONLD,
   body: `
 ${pageHero(0, {
   title: "Buying from Abroad",
-  sub: "You don't need to be in Addis to secure your piece of it. Floor plan review, virtual tours, and WhatsApp communication throughout — many of our buyers purchase from the US, UK, and Europe without an in-person visit prior to handover.",
+  sub: "You don't need to be in Addis to secure your piece of it. Floor plan review, virtual tours, and WhatsApp communication throughout. Many of our buyers purchase from the US, UK, and Europe without an in-person visit prior to handover.",
   imgName: "kaza-members-01", alt: "Members lounge, Urban Kaza",
   stations: [],
 })}
@@ -89,7 +89,7 @@ ${pageHero(0, {
     <div class="head head--split rv" style="margin-bottom:clamp(44px,5vw,76px)">
       <h2 class="d2">Your Remote Buying Journey</h2>
       <div class="head__side">
-        <p>From first browse to key collection — a transparent, guided roadmap designed specifically for international buyers.</p>
+        <p>From first browse to key collection, a transparent, guided roadmap designed specifically for international buyers.</p>
         <div class="btn-row" style="margin-top:26px">
           ${btn(CTA.diaspora, "contact.html", { kind: "btn--gold" })}
           <a class="btn btn--ghost" href="${CO.waHref}" target="_blank" rel="noreferrer">${ICON.wa}WhatsApp Sales Team</a>
@@ -118,7 +118,7 @@ ${pageHero(0, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(38px,4.5vw,60px)">
       <h2 class="d2">Diaspora Buyer FAQ</h2>
-      <div class="head__side"><p>The most common questions from buyers in the US, UK, and Europe — answered honestly.</p></div>
+      <div class="head__side"><p>The most common questions from buyers in the US, UK, and Europe, answered honestly.</p></div>
     </div>
     <div class="faq rv">
       ${REMOTE_FAQ.map((f, i) => `
@@ -152,7 +152,7 @@ out["construction.html"] = page({
   current: "construction.html",
   path: "construction.html",
   image: "construction-hero-1400",
-  title: "Construction Updates — Hill Bottom Properties, Addis Ababa",
+  title: "Construction Updates | Hill Bottom Properties, Addis Ababa",
   desc: "Current construction stage and next milestone for every Hill Bottom development. Dated photo and video updates are issued to buyers at every milestone.",
   bodyClass: "construction-page",
   body: `
@@ -168,7 +168,7 @@ ${pageHero(0, {
     ${CONSTRUCTION.map((c, i) => `
     <article class="proj construction-card construction-card--panel ${i === 1 ? "construction-card--alt" : ""} ${i % 2 ? "proj--flip" : ""} rv" id="${esc(c.key)}"${i ? ' style="margin-top:clamp(70px,9vw,140px)"' : ""}>
       <div class="proj__media zoom">
-        <a href="${c.href}" aria-label="${esc(c.name)}">${plate(c.img, `${c.name} — ${c.stage}`, { ar: "ar", sizes: "(min-width:1020px) 56vw, 100vw", par: true })}</a>
+        <a href="${c.href}" aria-label="${esc(c.name)}">${plate(c.img, `${c.name}, ${c.stage}`, { ar: "ar", sizes: "(min-width:1020px) 56vw, 100vw", par: true })}</a>
       </div>
       <div class="proj__body">
         <span class="construction-card__status">${esc(c.status)}</span>
@@ -260,8 +260,8 @@ out["marketing.html"] = page({
   current: "marketing.html",
   path: "marketing.html",
   image: "urban-kaza-ext-v2",
-  title: "Campaign Feed — Hill Bottom Properties",
-  desc: "Live campaign updates, launches and announcements from Hill Bottom Properties — delivery milestones, offers and news as they happen.",
+  title: "Campaign Feed | Hill Bottom Properties",
+  desc: "Live campaign updates, launches and announcements from Hill Bottom Properties, delivery milestones, offers and news as they happen.",
   bodyClass: "marketing-page",
   head: `<style>
     .feed-hero{padding-bottom:0}
@@ -318,7 +318,7 @@ out["marketing.html"] = page({
   body: `
 ${pageHero(0, {
   title: "Campaign Feed",
-  sub: `<span class="feed-hero__kicker">Scroll for what's new</span>Live updates from Hill Bottom Properties — launches, milestones, and offers as they happen.`,
+  sub: `<span class="feed-hero__kicker">Scroll for what's new</span>Live updates from Hill Bottom Properties, launches, milestones, and offers as they happen.`,
   imgName: "urban-kaza-ext-v2", alt: "Hill Bottom Properties campaign updates",
   stations: [],
   heroClass: "feed-hero",
@@ -428,8 +428,8 @@ out["sister-companies.html"] = page({
   current: "sister-companies.html",
   path: "sister-companies.html",
   image: "urban-kaza-ext-v2",
-  title: "Sister Companies — Hill Bottom Properties",
-  desc: "The companies in the Hill Bottom family — from Tona Coffee to our wellness and recreation ventures.",
+  title: "Sister Companies | Hill Bottom Properties",
+  desc: "The companies in the Hill Bottom family, from Tona Coffee to our wellness and recreation ventures.",
   bodyClass: "sister-page",
   head: `<style>
     .sister-hero{padding-bottom:0}
@@ -478,7 +478,7 @@ out["sister-companies.html"] = page({
   body: `
 ${pageHero(0, {
   title: "Sister Companies",
-  sub: "The ventures that share Hill Bottom's name and standards — in real estate and beyond.",
+  sub: "The ventures that share Hill Bottom's name and standards, in real estate and beyond.",
   imgName: "urban-kaza-ext-v2", alt: "Hill Bottom Properties sister companies",
   stations: [],
   heroClass: "sister-hero",
@@ -494,7 +494,7 @@ ${SISTER_COMPANIES.map((co, i) => {
   // to the recreation-hub render only if neither is set.
   const media = co.logo
     ? `<figure class="rec-intro__media rec-intro__media--logo${co.logoLight ? " rec-intro__media--logo-light" : ""}${co.logoTall ? " rec-intro__media--logo-tall" : ""} rv"><img src="assets/img/${co.logo}.webp" alt="${esc(co.name)} logo"></figure>`
-    : `<figure class="rec-intro__media rv">${img(co.img || "recreation-hub", `${co.name}${co.img ? "" : " — coming soon"}`, { sizes: "(min-width:900px) 52vw, 100vw" })}</figure>`;
+    : `<figure class="rec-intro__media rv">${img(co.img || "recreation-hub", `${co.name}${co.img ? "" : ", coming soon"}`, { sizes: "(min-width:900px) 52vw, 100vw" })}</figure>`;
   return `
 <section class="ch ${dark} pad sister-chapter">
   <div class="wrap rec-intro__layout">
@@ -537,7 +537,7 @@ ${SISTER_COMPANIES.map((co, i) => {
 
 ${ctaBand(0, {
   title: "Part of the Hill Bottom family.",
-  body: "From residences to recreation — built on the same standard of trust.",
+  body: "From residences to recreation, built on the same standard of trust.",
   primary: "View Residences", primaryHref: "projects.html",
   secondary: "Contact Us", secondaryHref: "contact.html",
 })}
@@ -558,7 +558,7 @@ out["price-calculator.html"] = page({
   current: "",
   path: "price-calculator.html",
   image: "kaza-apt-01-v2",
-  title: "Price Calculator — Hill Bottom Properties",
+  title: "Price Calculator | Hill Bottom Properties",
   desc: "Estimate the total price and down-payment for an Urban Kaza residence by unit type and floor.",
   bodyClass: "price-calculator-page",
   head: `<style>
@@ -603,7 +603,7 @@ ${pageHero(0, {
       <div class="form__grid" style="margin-top:24px">
         <p class="field"><label for="calc-unit">Unit</label>
           <select id="calc-unit">
-            ${UK_PRICE_LIST.map((u, i) => `<option value="${i}">${esc(u.id)} — ${esc(u.type)} (${u.area} m²)</option>`).join("")}
+            ${UK_PRICE_LIST.map((u, i) => `<option value="${i}">${esc(u.id)}, ${esc(u.type)} (${u.area} m²)</option>`).join("")}
           </select>
         </p>
         <p class="field"><label for="calc-floor">Floor</label>
@@ -627,7 +627,7 @@ ${pageHero(0, {
         </dl>
         <span class="calc-stock" id="calc-stock" hidden></span>
       </div>
-      <p class="calc-note">Prices are in ETB and current as of our latest published price list. An installment plan is available — <a href="contact.html">contact our sales team</a> for current financing terms. Village and Recreation Center pricing isn't published yet.</p>
+      <p class="calc-note">Prices are in ETB and current as of our latest published price list. An installment plan is available: <a href="contact.html">contact our sales team</a> for current financing terms. Village and Recreation Center pricing isn't published yet.</p>
     </div>
 
     <div class="calc-deposit">
@@ -636,7 +636,7 @@ ${pageHero(0, {
       <div class="form__grid">
         <p class="field" style="margin:0"><label for="calc-bank">Banking Partner</label>
           <select id="calc-bank">
-            ${RESERVATION_BANKS.map((b, i) => `<option value="${i}">${esc(b.bank)} — ${esc(b.account)}</option>`).join("")}
+            ${RESERVATION_BANKS.map((b, i) => `<option value="${i}">${esc(b.bank)}, ${esc(b.account)}</option>`).join("")}
           </select>
         </p>
         <button type="button" class="btn btn--gold" id="calc-copy-bank">Copy Account Number</button>
@@ -745,7 +745,7 @@ out["careers.html"] = page({
   current: "",
   path: "careers.html",
   image: "hillbottom-interior",
-  title: "Careers — Hill Bottom Properties",
+  title: "Careers | Hill Bottom Properties",
   desc: "Open roles at Hill Bottom Properties. Join the team delivering Addis Ababa's next generation of residential and commercial developments.",
   bodyClass: "careers-page",
   head: `<style>
@@ -773,7 +773,7 @@ ${pageHero(0, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(28px,3vw,44px)">
       <h2 class="d2">Open Roles</h2>
-      <div class="head__side"><p>We're always looking for people who care about building things well. If a role below fits, apply directly — no account needed.</p></div>
+      <div class="head__side"><p>We're always looking for people who care about building things well. If a role below fits, apply directly, no account needed.</p></div>
     </div>
     ${JOBS.length === 0 ? `
     <div class="careers-empty">
@@ -788,7 +788,7 @@ ${pageHero(0, {
 
 ${ctaBand(0, {
   title: "Don't see the right role?",
-  body: "We're growing fast. Message us on WhatsApp and tell us what you do — we'll keep you in mind as new roles open.",
+  body: "We're growing fast. Message us on WhatsApp and tell us what you do, and we'll keep you in mind as new roles open.",
   primary: "Message on WhatsApp", primaryHref: CO.waHref,
   secondary: "Contact Us", secondaryHref: "contact.html",
 })}

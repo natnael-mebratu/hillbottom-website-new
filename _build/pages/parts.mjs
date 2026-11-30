@@ -69,7 +69,7 @@ export const jobApplyForm = (job) => `
 <details class="job-apply">
   <summary class="btn btn--gold">Apply for this role</summary>
   <form class="form rv" data-job-apply novalidate id="apply-${job.id}">
-    <div class="form__ok" role="status" tabindex="-1"><div><b>Application received</b><p>Thank you for applying — our team will review your CV and reach out if it's a match.</p></div></div>
+    <div class="form__ok" role="status" tabindex="-1"><div><b>Application received</b><p>Thank you for applying. Our team will review your CV and reach out if it's a match.</p></div></div>
     <div class="form__fail" role="status"><div><b>Your application has not been sent</b><p>Online delivery is not connected yet. Please email your CV directly to <a href="mailto:${esc(CO.email)}">${esc(CO.email)}</a> with "${esc(job.title)}" in the subject line.</p></div></div>
     <input type="hidden" name="jobId" value="${job.id}">
     <div class="form__grid">
