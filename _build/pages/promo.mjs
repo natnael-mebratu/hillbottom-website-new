@@ -92,7 +92,7 @@ export default `<!DOCTYPE html>
   .promo-hero{position:relative;padding:env(safe-area-inset-top,0) clamp(18px,5vw,32px) clamp(40px,7vh,64px);overflow:hidden;isolation:isolate}
   .promo-hero__bg{position:absolute;inset:0;z-index:-1;background:
       linear-gradient(180deg,rgba(6,11,20,.5) 0%,rgba(6,11,20,.86) 60%,var(--abyss) 100%),
-      url("assets/img/urban-kaza-promo-bg.webp") center 78%/cover no-repeat}
+      url("assets/img/urban-kaza-promo-bg.webp") center 65%/cover no-repeat}
   .promo-brand{display:flex;align-items:center;gap:10px;padding-top:clamp(14px,3vh,22px)}
   .promo-brand svg{width:22px;height:22px;color:var(--gold-lit)}
   .promo-brand span{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-2)}
