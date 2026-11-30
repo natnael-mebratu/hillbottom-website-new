@@ -38,7 +38,7 @@
   .promo-hero{position:relative;padding:env(safe-area-inset-top,0) clamp(18px,5vw,32px) clamp(40px,7vh,64px);overflow:hidden;isolation:isolate}
   .promo-hero__bg{position:absolute;inset:0;z-index:-1;background:
       linear-gradient(180deg,rgba(6,11,20,.5) 0%,rgba(6,11,20,.86) 60%,var(--abyss) 100%),
-      url("assets/img/urban-kaza-promo-bg.webp") center 30%/cover no-repeat}
+      url("assets/img/urban-kaza-promo-bg.webp") center 78%/cover no-repeat}
   .promo-brand{display:flex;align-items:center;gap:10px;padding-top:clamp(14px,3vh,22px)}
   .promo-brand svg{width:22px;height:22px;color:var(--gold-lit)}
   .promo-brand span{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-2)}
@@ -116,6 +116,20 @@
     .ticket,.ticket__foil::after,.promo-giveaway__orb,.promo-video__tag i{animation:none}
     .ticket__arc animate,.ticket__arc animateMotion{display:none}
   }
+
+  /* ---- entry form (dark, matching the ticket card above it) ---- */
+  .promo-entry{padding:clamp(28px,5vh,46px) clamp(18px,5vw,32px)}
+  .promo-entry__head{text-align:center;margin:0 auto clamp(26px,4vh,38px);max-width:34ch}
+  .promo-entry__head h2{margin:0;font-family:var(--display);font-weight:200;color:#F6F8FB;font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.02em}
+  .promo-entry .form{max-width:420px;margin:0 auto}
+  .promo-entry .field label{color:#8AA0BC}
+  .promo-entry .field input,.promo-entry .field select,.promo-entry .field textarea{
+    background:rgba(255,255,255,.04);border:1px solid rgba(198,178,124,.3);color:#F6F8FB}
+  .promo-entry .field input::placeholder,.promo-entry .field textarea::placeholder{color:#64748B}
+  .promo-entry .field select option{background:#0D1B30;color:#F6F8FB}
+  .promo-entry .field input:focus,.promo-entry .field select:focus,.promo-entry .field textarea:focus{
+    border-color:var(--gold-lit);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(198,178,124,.18)}
+  .promo-entry .btn--solid{background:var(--gold-lit);color:#0D1B30;border-color:transparent}
 </style>
 </head>
 <body class="ch ch--abyss">
@@ -201,9 +215,9 @@
     </div>
   </section>
 
-  <section class="ch ch--paper pad rv">
-    <div class="promo-giveaway__head" style="margin-bottom:clamp(22px,4vh,34px)">
-      <h2 style="color:var(--fg)">Claim your entry</h2>
+  <section class="ch ch--abyss promo-entry rv">
+    <div class="promo-entry__head">
+      <h2>Claim your entry</h2>
     </div>
     
 <form class="form rv" data-inquiry novalidate id="promo-inquiry">
