@@ -11,9 +11,10 @@
 import { CO } from "../data.mjs";
 import { PROMO } from "../generated-content.mjs";
 import { esc, btn, MARK, SITE_URL } from "../ui.mjs";
+import { inquiryForm } from "./parts.mjs";
 
-const TITLE = "Ayat Delivered. Kazanchis On Sale. — Hill Bottom Properties";
-const DESC = "Hill Bottom Village in Ayat is delivered. Urban Kaza in Kazanchis — 98 residences in the diplomatic corridor — is now selling. Scan to see the walkthrough and claim your Seychelles flight entry.";
+const TITLE = "Ayat Delivered. Kazanchis On Sale. | Hill Bottom Properties";
+const DESC = "Hill Bottom Village in Ayat is delivered. Urban Kaza in Kazanchis, 98 residences in the diplomatic corridor, is now selling. Scan to see the walkthrough and claim your Seychelles flight entry.";
 
 // Admin-managed via site_media (see server/src/routes/site-media.ts); these
 // are the defaults used until the admin sets real values and a publish
@@ -65,10 +66,10 @@ export default `<!DOCTYPE html>
 <meta property="og:description" content="${esc(DESC)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE_URL}/promo.html">
-<meta property="og:image" content="${SITE_URL}/assets/img/hillbottom-aerial-hero-1400.webp">
+<meta property="og:image" content="${SITE_URL}/assets/img/urban-kaza-promo-bg.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/img/hillbottom-aerial-hero-1400.webp" as="image">
+<link rel="preload" href="assets/img/urban-kaza-promo-bg.webp" as="image">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/hb.css">
@@ -91,7 +92,7 @@ export default `<!DOCTYPE html>
   .promo-hero{position:relative;padding:env(safe-area-inset-top,0) clamp(18px,5vw,32px) clamp(40px,7vh,64px);overflow:hidden;isolation:isolate}
   .promo-hero__bg{position:absolute;inset:0;z-index:-1;background:
       linear-gradient(180deg,rgba(6,11,20,.5) 0%,rgba(6,11,20,.86) 60%,var(--abyss) 100%),
-      url("assets/img/hillbottom-aerial-hero-1400.webp") center 30%/cover no-repeat}
+      url("assets/img/urban-kaza-promo-bg.webp") center 30%/cover no-repeat}
   .promo-brand{display:flex;align-items:center;gap:10px;padding-top:clamp(14px,3vh,22px)}
   .promo-brand svg{width:22px;height:22px;color:var(--gold-lit)}
   .promo-brand span{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-2)}
@@ -178,7 +179,7 @@ export default `<!DOCTYPE html>
     <div class="promo-hero__bg"></div>
     <div class="promo-brand">${MARK}<span>Hill Bottom Properties</span></div>
     <h1>Ayat Site <em>Delivered</em> Now,<br>Kazanchis <em>On Sale!</em></h1>
-    <p>Hill Bottom Village in Ayat is delivered and occupied. Urban Kaza in Kazanchis — 98 residences for sale in the diplomatic quarter.</p>
+    <p>Hill Bottom Village in Ayat is delivered and occupied. Urban Kaza in Kazanchis, 98 residences for sale in the diplomatic quarter.</p>
 
     <div class="promo-video">
       <span class="promo-video__tag"><i></i> Sneak Look</span>
@@ -232,6 +233,13 @@ export default `<!DOCTYPE html>
         <div class="ticket__foil"></div>
       </div>
     </div>
+  </section>
+
+  <section class="ch ch--paper pad rv">
+    <div class="promo-giveaway__head" style="margin-bottom:clamp(22px,4vh,34px)">
+      <h2 style="color:var(--fg)">Claim your entry</h2>
+    </div>
+    ${inquiryForm(0, "promo-inquiry", ["Seychelles Giveaway"])}
   </section>
 
   <section class="promo-ctas rv">
