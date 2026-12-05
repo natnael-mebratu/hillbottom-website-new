@@ -199,6 +199,32 @@
     window.addEventListener("resize", function () { if (window.innerWidth >= 1140 && drawer.classList.contains("is-open")) setDrawer(false); });
   }
 
+  /* ---- VR tour embed: explicit fullscreen button, since a 360° tour's
+     own drag-to-look gesture fights the page's scroll when boxed in small,
+     especially on mobile (see .vr-embed's mobile height bump in CSS). ---- */
+  $$("[data-vr-fullscreen]").forEach(function (btn) {
+    var frame = btn.previousElementSibling;
+    if (!frame || frame.tagName !== "IFRAME") return;
+    btn.addEventListener("click", function () {
+      var req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+      if (req) req.call(frame);
+    });
+  });
+
+  /* ---- drawer accordions (Projects/Progress's sub-links on mobile, where
+     the desktop nav's hover/click dropdown has no equivalent): tapping the
+     chevron expands in place, independent of the row's own link. ---- */
+  $$("[data-dl-group]").forEach(function (group) {
+    var toggle = $(".dl-group__toggle", group);
+    var sub = $(".dl-sub", group);
+    if (!toggle || !sub) return;
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      sub.hidden = !open;
+    });
+  });
+
   /* ---- nav dropdowns ("More", "Projects", ...): click/keyboard toggle; hover handled in CSS.
      Several .nav__more instances can exist side by side in the primary nav, each wired up
      the same way and closing independently of the others. ---- */

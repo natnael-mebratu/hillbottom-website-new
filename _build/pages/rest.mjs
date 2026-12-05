@@ -656,7 +656,8 @@ ${VIRTUAL_TOUR.url ? `
     <div class="vr-embed rv">
       ${VIRTUAL_TOUR.provider === "external"
         ? `<a class="btn btn--gold" href="${esc(VIRTUAL_TOUR.url)}" target="_blank" rel="noreferrer">Open Virtual Tour ${ICON.arrow}</a>`
-        : `<iframe src="${esc(tourEmbedSrc(VIRTUAL_TOUR))}" title="${esc(VIRTUAL_TOUR.title || "Virtual Tour")}" loading="lazy" allow="fullscreen; vr; xr-spatial-tracking" allowfullscreen></iframe>`}
+        : `<iframe src="${esc(tourEmbedSrc(VIRTUAL_TOUR))}" title="${esc(VIRTUAL_TOUR.title || "Virtual Tour")}" loading="lazy" allow="fullscreen; vr; xr-spatial-tracking" allowfullscreen></iframe>
+        <button type="button" class="vr-embed__fs" data-vr-fullscreen aria-label="View fullscreen">${ICON.expand}</button>`}
     </div>
   </div>
 </section>` : ""}
