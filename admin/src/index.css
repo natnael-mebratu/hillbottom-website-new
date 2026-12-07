@@ -52,4 +52,10 @@
     color: #c09a60;
     text-decoration: underline;
   }
+  .prose-edit img {
+    max-width: 100%;
+    height: auto;
+    margin: 0.8em 0;
+    border-radius: 2px;
+  }
 }

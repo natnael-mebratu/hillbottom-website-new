@@ -1,6 +1,7 @@
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
+import Image from "@tiptap/extension-image";
 
 // Stores/loads real HTML (h2/h3/p/ul/ol/blockquote/strong/em/a) — the
 // public site renders this straight through (see coverImg()'s sibling in
@@ -13,6 +14,7 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] } }),
       Link.configure({ openOnClick: false, autolink: true }),
+      Image,
     ],
     content: value,
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
@@ -48,6 +50,16 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
           }}
         >
           Link
+        </button>
+        <button
+          type="button"
+          className={btnCls(false)}
+          onClick={() => {
+            const url = window.prompt("Image URL");
+            if (url) editor.chain().focus().setImage({ src: url }).run();
+          }}
+        >
+          Image
         </button>
         <button type="button" className={btnCls(false)} onClick={() => editor.chain().focus().undo().run()}>Undo</button>
         <button type="button" className={btnCls(false)} onClick={() => editor.chain().focus().redo().run()}>Redo</button>

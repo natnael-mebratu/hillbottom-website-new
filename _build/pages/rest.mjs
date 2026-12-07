@@ -945,15 +945,6 @@ ${pageHero(1, {
       ${link("All Insights", "news.html", { d: 1 })}
     </aside>
     <article class="prose article-prose rv">
-    ${["roi-of-buying-in-addis","how-to-buy-real-estate-in-ethiopia","how-does-real-estate-in-ethiopia-really-work","how-reliable-are-real-estates-in-ethiopia"].includes(p.slug) ? `
-    <aside class="article-notice rv">
-      <p><b>Legal and financial review pending.</b> This article discusses ownership, payment mechanics or investment returns. Figures and legal statements have not yet been reviewed by a qualified Ethiopian attorney, and are published here as general information only, not individual legal or investment advice.</p>
-      <dl>
-        <div><dt>Last legally reviewed</dt><dd>Not yet reviewed</dd></div>
-        <div><dt>Reviewed by</dt><dd>To be appointed</dd></div>
-        <div><dt>Applicable law</dt><dd>Proclamation No. 1357 / Ministry of Justice</dd></div>
-      </dl>
-    </aside>` : ""}
     ${/^\s*</.test(p.content) ? p.content : mdish(p.content)}
     <div class="article-prose__end">
       <span>Continue exploring</span>

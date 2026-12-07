@@ -154,7 +154,6 @@ const emptyDraft = {
   mediaUrl: "",
   caption: "",
   milestoneLabel: "",
-  completionPercent: 0,
 };
 
 function ProgressSection() {
@@ -194,7 +193,10 @@ function ProgressSection() {
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!activeProjectId || !draft.mediaUrl.trim()) return;
-    createUpdate.mutate({ ...draft, projectId: activeProjectId });
+    // Per-update completion % was a dead field (nothing on the site ever
+    // read it — only the project-level one from Construction Status does),
+    // so the form no longer collects it; always null going forward.
+    createUpdate.mutate({ ...draft, completionPercent: null, projectId: activeProjectId });
   }
 
   return (
@@ -232,11 +234,6 @@ function ProgressSection() {
                   {update.type === "dream" ? "Dream" : "Actual"}
                   {update.milestoneLabel ? ` · ${update.milestoneLabel}` : ""}
                 </p>
-                {update.completionPercent != null && (
-                  <span className="text-2xl font-semibold text-[#c09a60]">
-                    {update.completionPercent}%
-                  </span>
-                )}
               </div>
               {update.caption && (
                 <p className="mt-3 text-sm leading-relaxed text-white/55">{update.caption}</p>
@@ -303,19 +300,6 @@ function ProgressSection() {
                 onChange={(e) => setDraft((d) => ({ ...d, caption: e.target.value }))}
                 rows={3}
                 className="admin-input resize-none"
-              />
-            </Field>
-            <Field label="Overall completion %">
-              <input
-                type="number"
-                min={0}
-                max={100}
-                value={draft.completionPercent}
-                onChange={(e) =>
-                  setDraft((d) => ({ ...d, completionPercent: Number(e.target.value) }))
-                }
-                placeholder="e.g. 65"
-                className="admin-input"
               />
             </Field>
             <button
@@ -1139,7 +1123,7 @@ function JobsSection() {
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!draft.title.trim() || !draft.description.trim()) return;
+    if (!draft.title.trim() || !draft.description.replace(/<[^>]*>/g, "").trim()) return;
     if (editingId) updateJob.mutate(editingId);
     else createJob.mutate();
   }
@@ -1264,12 +1248,9 @@ function JobsSection() {
               />
             </Field>
             <Field label="Job description">
-              <textarea
-                required
+              <RichTextEditor
                 value={draft.description}
-                onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
-                rows={5}
-                className="admin-input resize-none"
+                onChange={(html) => setDraft((d) => ({ ...d, description: html }))}
               />
             </Field>
             <label className="flex items-center gap-2 text-sm text-white/60">
@@ -1504,6 +1485,7 @@ function BlogSection() {
   const posts = useAuthedQuery(["admin-blog"], api.listBlogPostsAdmin);
   const [draft, setDraft] = useState(emptyBlogDraft);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [showPreview, setShowPreview] = useState(false);
 
   function invalidate() {
     queryClient.invalidateQueries({ queryKey: ["admin-blog"] });
@@ -1663,6 +1645,13 @@ function BlogSection() {
               Published (unchecked = draft, not shown on the site)
             </label>
             <button
+              type="button"
+              onClick={() => setShowPreview(true)}
+              className="w-full border border-[#c09a60]/50 px-4 py-3 text-sm font-semibold text-[#c09a60] hover:bg-[#c09a60]/10"
+            >
+              Preview
+            </button>
+            <button
               type="submit"
               disabled={createPost.isPending || updatePost.isPending}
               className="w-full bg-[#c09a60] px-4 py-3 text-sm font-semibold text-[#07111f] hover:bg-[#d2b277] disabled:opacity-60"
@@ -1684,6 +1673,31 @@ function BlogSection() {
           </div>
         </form>
       </aside>
+
+      {showPreview && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-6"
+          onClick={() => setShowPreview(false)}
+        >
+          <div
+            className="my-8 w-full max-w-2xl bg-[#0d1b2d] border border-white/10 p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-6 flex items-center justify-between">
+              <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Preview — not live</p>
+              <button onClick={() => setShowPreview(false)} className="text-white/50 hover:text-white">
+                Close
+              </button>
+            </div>
+            {draft.coverImageUrl && (
+              <img src={draft.coverImageUrl} alt="" className="mb-6 w-full h-auto" />
+            )}
+            <h1 className="text-3xl font-semibold text-white">{draft.title || "Untitled post"}</h1>
+            {draft.excerpt && <p className="mt-3 text-white/60">{draft.excerpt}</p>}
+            <div className="prose-edit mt-8 text-[15px]" dangerouslySetInnerHTML={{ __html: draft.content }} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

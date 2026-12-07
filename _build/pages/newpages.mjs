@@ -38,7 +38,7 @@ const iconGrid = (items, icons = REMOTE_ICONS, className = "") => `<ol class="pr
    delivered-proof section (rules live in assets/css/home-feedback.css and
    are kept there for this reuse). Each project supplies its own photos via
    PROJECTS_LIVE (progress_updates in Postgres) — see data.mjs CONSTRUCTION. */
-const constructionProgressFrames = (photos, hidden = false) => `<div class="delivery-marquee__group"${hidden ? ' aria-hidden="true"' : ""}>${photos.map((p) => `<figure><img src="${esc(p.url)}" alt="${hidden ? "" : esc(p.caption || "")}" loading="lazy" decoding="async"></figure>`).join("")}</div>`;
+const constructionProgressFrames = (photos, hidden = false) => `<div class="delivery-marquee__group"${hidden ? ' aria-hidden="true"' : ""}>${photos.map((p) => `<figure>${!hidden && p.milestoneLabel ? `<span class="delivery-marquee__tag">${esc(p.milestoneLabel)}</span>` : ""}<img src="${esc(p.url)}" alt="${hidden ? "" : esc(p.caption || "")}" loading="lazy" decoding="async"></figure>`).join("")}</div>`;
 const constructionProgress = (c) => {
   if (!(c.progressPhotos && c.progressPhotos.length)) return "";
   return `
@@ -737,7 +737,7 @@ const jobCard = (job) => `
     <h3>${esc(job.title)}</h3>
     <p class="job-card__meta">${[job.department, job.location, job.employmentType].filter(Boolean).map(esc).join(" · ")}</p>
   </div>
-  <p class="job-card__desc">${esc(job.description)}</p>
+  <div class="job-card__desc">${/^\s*</.test(job.description) ? job.description : `<p>${esc(job.description)}</p>`}</div>
   ${jobApplyForm(job)}
 </article>`;
 

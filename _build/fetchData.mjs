@@ -44,7 +44,7 @@ async function main() {
     // auto-scrolling marquee. Joined by slug so data.mjs can merge them
     // into CONSTRUCTION alongside status/stage/milestone.
     const { rows: progressRows } = await client.query(
-      `select p.slug, pu.type, pu.media_url, pu.caption, pu.posted_at
+      `select p.slug, pu.type, pu.media_url, pu.caption, pu.milestone_label, pu.posted_at
        from progress_updates pu
        join projects p on p.id = pu.project_id
        order by pu.posted_at asc`,
@@ -67,6 +67,7 @@ async function main() {
         progressPhotos: actuals.map((e) => ({
           url: e.media_url,
           caption: e.caption,
+          milestoneLabel: e.milestone_label,
           postedAt: e.posted_at,
         })),
       };

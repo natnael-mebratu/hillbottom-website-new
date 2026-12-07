@@ -952,6 +952,15 @@ body:not(.home-editorial) .facts{--card-gap:clamp(22px,3vw,46px)}
 .article-prose>blockquote{margin:1.6em 0;padding-left:1.1em;border-left:2px solid var(--gold);color:var(--fg-2);font-style:italic}
 .article-prose a{color:var(--gold);text-decoration:underline}
 .article-prose strong{font-weight:600;color:var(--fg)}
+.article-prose img{max-width:100%;height:auto;margin:1.6em 0;border-radius:2px;display:block}
+.job-card__desc p{margin:0 0 1em;line-height:1.7}
+.job-card__desc p:last-child{margin-bottom:0}
+.job-card__desc h2,.job-card__desc h3{margin:1em 0 .4em;font-weight:600;color:var(--fg)}
+.job-card__desc ul,.job-card__desc ol{margin:0 0 1em;padding-left:1.3em;line-height:1.7}
+.job-card__desc ul{list-style:disc}
+.job-card__desc ol{list-style:decimal}
+.job-card__desc a{color:var(--gold);text-decoration:underline}
+.job-card__desc img{max-width:100%;height:auto;margin:1em 0;border-radius:2px;display:block}
 .article-prose__end{
   margin-top:clamp(54px,7vw,86px);padding-top:26px;border-top:1px solid var(--hair-strong);
   display:flex;justify-content:space-between;align-items:center;gap:20px;
