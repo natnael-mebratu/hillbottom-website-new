@@ -13,7 +13,7 @@ const progressInput = z.object({
   mediaUrl: z.string().min(1),
   caption: z.string().optional(),
   milestoneLabel: z.string().optional(),
-  completionPercent: z.number().int().min(0).max(100).optional(),
+  completionPercent: z.number().int().min(0).max(100).nullable().optional(),
 });
 
 // Public: timestamped Dream vs. Actual update feed for a project, newest
