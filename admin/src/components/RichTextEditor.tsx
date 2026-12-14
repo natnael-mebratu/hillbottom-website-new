@@ -1,7 +1,9 @@
+import { useRef, useState } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
+import { api } from "@/lib/apiClient";
 
 // Stores/loads real HTML (h2/h3/p/ul/ol/blockquote/strong/em/a) — the
 // public site renders this straight through (see coverImg()'s sibling in
@@ -25,7 +27,22 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
     },
   });
 
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
   if (!editor) return null;
+
+  async function handleFile(file: File) {
+    setUploading(true);
+    try {
+      const { url } = await api.uploadImage(file);
+      editor!.chain().focus().setImage({ src: url }).run();
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  }
 
   const btnCls = (active: boolean) =>
     `px-2.5 py-1.5 text-xs font-semibold rounded ${active ? "bg-[#c09a60] text-[#07111f]" : "text-white/60 hover:text-white hover:bg-white/10"}`;
@@ -59,8 +76,27 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
             if (url) editor.chain().focus().setImage({ src: url }).run();
           }}
         >
-          Image
+          Image (link)
         </button>
+        <button
+          type="button"
+          disabled={uploading}
+          className={btnCls(false) + " disabled:opacity-50"}
+          onClick={() => fileInput.current?.click()}
+        >
+          {uploading ? "Uploading…" : "Image (upload)"}
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) handleFile(file);
+            e.target.value = "";
+          }}
+        />
         <button type="button" className={btnCls(false)} onClick={() => editor.chain().focus().undo().run()}>Undo</button>
         <button type="button" className={btnCls(false)} onClick={() => editor.chain().focus().redo().run()}>Redo</button>
       </div>

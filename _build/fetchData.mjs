@@ -169,7 +169,7 @@ async function main() {
     // same ~200wpm estimate used elsewhere, so it's never stale/wrong
     // relative to the actual content.
     const { rows: blogRows } = await client.query(
-      `select slug, title, excerpt, content, cover_image_url, author, tags, published_at
+      `select slug, title, excerpt, content, cover_image_url, author, tags, category, published_at
        from blog_posts where published = true order by published_at desc`,
     );
     const blogPostsLive = blogRows.map((b) => {
@@ -182,6 +182,7 @@ async function main() {
         cover: b.cover_image_url || "",
         author: b.author || "",
         tags: (b.tags || "").split(",").map((t) => t.trim()).filter(Boolean),
+        category: b.category || "",
         date: new Date(b.published_at).toISOString().slice(0, 10),
         readTime: `${Math.max(1, Math.round(words / 200))} min read`,
       };

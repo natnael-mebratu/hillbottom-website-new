@@ -1469,6 +1469,10 @@ function TestimonialsSection() {
   );
 }
 
+// Fixed, curated list (unlike Tags, which is free-text) — drives
+// news.html's filter chips. Add new ones here as the blog grows.
+const BLOG_CATEGORIES = ["Buying Guides", "Market Insights", "Investment", "Company News"];
+
 const emptyBlogDraft = {
   slug: "",
   title: "",
@@ -1477,6 +1481,7 @@ const emptyBlogDraft = {
   coverImageUrl: "",
   author: "",
   tags: "",
+  category: "",
   published: false,
 };
 
@@ -1524,6 +1529,7 @@ function BlogSection() {
       coverImageUrl: post.coverImageUrl ?? "",
       author: post.author ?? "",
       tags: post.tags ?? "",
+      category: post.category ?? "",
       published: post.published,
     });
   }
@@ -1627,6 +1633,18 @@ function BlogSection() {
                 onChange={(e) => setDraft((d) => ({ ...d, author: e.target.value }))}
                 className="admin-input"
               />
+            </Field>
+            <Field label="Category">
+              <select
+                value={draft.category}
+                onChange={(e) => setDraft((d) => ({ ...d, category: e.target.value }))}
+                className="admin-input"
+              >
+                <option value="">No category</option>
+                {BLOG_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
             </Field>
             <Field label="Tags">
               <input

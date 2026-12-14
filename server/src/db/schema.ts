@@ -116,6 +116,10 @@ export const blogPosts = pgTable("blog_posts", {
   // tags field — simpler than a real array column for what's just a few
   // short labels shown on the article page, never queried/filtered on.
   tags: varchar("tags", { length: 500 }).notNull().default(""),
+  // A single curated category (unlike tags, a fixed admin-picked list —
+  // see CATEGORY_OPTIONS in the admin panel) driving news.html's filter
+  // chips. Empty string = uncategorized, shown in "All" only.
+  category: varchar("category", { length: 100 }).notNull().default(""),
   published: boolean("published").notNull().default(false),
   publishedAt: timestamp("published_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),

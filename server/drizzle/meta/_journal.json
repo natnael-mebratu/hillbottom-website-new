@@ -64,6 +64,13 @@
       "when": 1795646833370,
       "tag": "0008_cheerful_proteus",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797285922778,
+      "tag": "0009_supreme_pride",
+      "breakpoints": true
     }
   ]
 }

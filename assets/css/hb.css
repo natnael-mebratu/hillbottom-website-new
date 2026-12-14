@@ -370,6 +370,7 @@ body:not(.js) .wr > span{transform:none}
 .grid--4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 
 .story{display:grid;gap:18px;align-content:start}
+.story[hidden]{display:none}
 .story__t{font-family:var(--display);font-size:1.22rem;font-weight:400;letter-spacing:-.018em;line-height:1.3;transition:color .4s var(--ease)}
 .story:hover .story__t{color:var(--accent)}
 .story__d{font-size:.9375rem;line-height:1.62;color:var(--fg-2)}

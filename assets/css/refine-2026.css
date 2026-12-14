@@ -407,3 +407,11 @@
      button for actually exploring it. */
   .vr-embed{aspect-ratio:3/4}
 }
+
+/* ---------- 9. News category filter chips (news.html) ----------------------- */
+.news-filter{display:flex;flex-wrap:wrap;gap:8px}
+.news-chip{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.02em;
+  padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg-2);cursor:pointer;transition:background 160ms ease,color 160ms ease,border-color 160ms ease}
+.news-chip:hover{border-color:var(--accent)}
+.news-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0D1B30}
+.news-filter__empty{margin-top:8px}

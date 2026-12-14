@@ -1,0 +1,1 @@
+ALTER TABLE "blog_posts" ADD COLUMN "category" varchar(100) DEFAULT '' NOT NULL;

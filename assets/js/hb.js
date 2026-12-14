@@ -646,6 +646,29 @@
   /* ---- unit selector (Urban Kaza) ----
      Filters the published schedule. Without JS every unit is simply visible,
      which is the correct fallback for a list of residences. */
+  /* ---- news.html category filter chips ---- */
+  $$("[data-news-filter]").forEach(function (filterBar) {
+    var wrap = filterBar.closest(".wrap");
+    var grid = wrap && $("[data-news-grid]", wrap);
+    var empty = wrap && $("[data-news-empty]", wrap);
+    if (!grid) return;
+    var cards = $$(".story", grid);
+    var chips = $$(".news-chip", filterBar);
+    var apply = function (category) {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-category") === category)); });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var ok = !category || card.getAttribute("data-category") === category;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () { apply(chip.getAttribute("data-category") || ""); });
+    });
+  });
+
   $$("[data-units]").forEach(function (root_) {
     var cards = $$(".unit", root_);
     var count = $(".units__count", root_);

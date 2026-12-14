@@ -15,6 +15,7 @@ const blogInput = z.object({
   coverImageUrl: z.string().optional(),
   author: z.string().optional(),
   tags: z.string().optional(),
+  category: z.string().optional(),
   published: z.boolean().default(false),
   publishedAt: z.string().datetime().optional(),
 });

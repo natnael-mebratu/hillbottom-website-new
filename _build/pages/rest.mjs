@@ -868,23 +868,33 @@ ${pageHero(0, {
   imgName: "kaza-cafe-01", alt: "Urban Kaza café and reception",
 })}
 
+${(() => {
+  const categories = [...new Set(POSTS.map((p) => p.category).filter(Boolean))];
+  return `
 <section class="ch ch--paper pad">
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(30px,3.5vw,48px)">
       <h2 class="d2">Company News</h2>
       <div class="head__side"><p>Guides, analysis, and project milestones from the Hill Bottom team.</p></div>
     </div>
-    <div class="grid grid--3">
+    ${categories.length ? `
+    <div class="news-filter rv" data-news-filter style="margin-bottom:clamp(20px,2.5vw,32px)">
+      <button type="button" class="news-chip" data-category="" aria-pressed="true">All</button>
+      ${categories.map((c) => `<button type="button" class="news-chip" data-category="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("")}
+    </div>` : ""}
+    <div class="grid grid--3" data-news-grid>
       ${POSTS.length === 0 ? `<p class="body">No posts yet, check back soon.</p>` : POSTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map((p) => `
-      <a class="story zoom rv" href="news/${p.slug}.html">
+      <a class="story zoom rv" href="news/${p.slug}.html" data-category="${esc(p.category || "")}">
         ${coverImg(p, { ar: "ar", sizes: "(min-width:900px) 30vw, 100vw" })}
-        <p class="mark">${fmtDate(p.date)} · ${esc(p.readTime)}</p>
+        <p class="mark">${fmtDate(p.date)} · ${esc(p.readTime)}${p.category ? ` · ${esc(p.category)}` : ""}</p>
         <h3 class="story__t">${esc(p.title)}</h3>
         <p class="story__d">${esc(p.excerpt)}</p>
       </a>`).join("")}
     </div>
+    <p class="news-filter__empty body" data-news-empty hidden>No posts in this category yet.</p>
   </div>
-</section>
+</section>`;
+})()}
 
 ${ctaBand(0, {
   title: "Ready to take the next step?",
@@ -937,6 +947,7 @@ ${pageHero(1, {
       <dl>
         <div><dt>Published</dt><dd>${fmtDate(p.date)}</dd></div>
         <div><dt>Reading time</dt><dd>${esc(p.readTime)}</dd></div>
+        ${p.category ? `<div><dt>Category</dt><dd>${esc(p.category)}</dd></div>` : ""}
       </dl>
       <div class="article-rail__topics">
         <span>Topics</span>
