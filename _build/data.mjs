@@ -212,14 +212,20 @@ export const KAZA_FLOORS = [
 
 /* Unit schedule exactly as published on the existing Urban Kaza page. */
 export const KAZA_UNIT_COLS = ["Unit", "Type", "Net Area", "Common Area", "Parking", "Total Area"];
+// Total Area is the authoritative figure from the Dec 2026 price list
+// (matches UK_PRICE_LIST's area per unit). Net/Common/Parking below are
+// the last-known breakdown and no longer sum to the new Total — nobody
+// has supplied an updated breakdown yet, so don't invent one; the three
+// columns stay as reference, the Total column is the one that must be
+// accurate.
 export const KAZA_UNITS = [
-  ["UK-01", "2 Bedroom", "105 m²", "18 m²", "12.5 m²", "135.5 m²"],
-  ["UK-02", "2 Bedroom", "105 m²", "18 m²", "12.5 m²", "135.5 m²"],
-  ["UK-03", "2 Bedroom", "100 m²", "17 m²", "12.5 m²", "129.5 m²"],
-  ["UK-04", "2 Bedroom", "100 m²", "17 m²", "12.5 m²", "129.5 m²"],
-  ["UK-05", "1 Bedroom", "70 m²", "12 m²", "12.5 m²", "94.5 m²"],
-  ["UK-06", "1 Bedroom", "69 m²", "12 m²", "12.5 m²", "93.5 m²"],
-  ["UK-07", "2 Bedroom", "117 m²", "20 m²", "12.5 m²", "149.5 m²"],
+  ["UK-01", "2 Bedroom", "105 m²", "18 m²", "12.5 m²", "144.4 m²"],
+  ["UK-02", "2 Bedroom", "105 m²", "18 m²", "12.5 m²", "144.4 m²"],
+  ["UK-03", "2 Bedroom", "100 m²", "17 m²", "12.5 m²", "138.0 m²"],
+  ["UK-04", "2 Bedroom", "100 m²", "17 m²", "12.5 m²", "138.0 m²"],
+  ["UK-05", "1 Bedroom", "70 m²", "12 m²", "12.5 m²", "103.0 m²"],
+  ["UK-06", "1 Bedroom", "69 m²", "12 m²", "12.5 m²", "102.0 m²"],
+  ["UK-07", "2 Bedroom", "117 m²", "20 m²", "12.5 m²", "158.6 m²"],
 ];
 export const KAZA_NOTE = [
   "All dimensions are provided by our design architects. Rooms are measured from structural elements' and architectural partitions' external faces and do not include finishes and tolerances.",
