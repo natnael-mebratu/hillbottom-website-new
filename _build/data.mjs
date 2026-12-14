@@ -253,29 +253,31 @@ export const UK_PRICE_LIST = [
   { id: "UK 1", type: "Two Bedroom", area: 144.4, bands: [ukBand("UK 1", 144.4, "4 – 15 Floor", 186000, 26858400)] },
   { id: "UK 2", type: "Two Bedroom", area: 144.4, bands: [ukBand("UK 2", 144.4, "4 – 15 Floor", 186000, 26858400)] },
   { id: "UK 3", type: "Two Bedroom", area: 138.0, bands: [
-    ukBand("UK 3", 138.0, "4 – 6 Floor", 145000, 20010000),
-    ukBand("UK 3", 138.0, "7 – 10 Floor", 145915, 20136270),
-    ukBand("UK 3", 138.0, "11 – 15 Floor", 155978, 21524964),
+    ukBand("UK 3", 138.0, "4 – 6 Floor", 140000, 19320000),
+    ukBand("UK 3", 138.0, "7 – 10 Floor", 143000, 19734000),
+    ukBand("UK 3", 138.0, "11 – 15 Floor", 148000, 20424000),
   ] },
   { id: "UK 4", type: "Two Bedroom", area: 138.0, bands: [
-    ukBand("UK 4", 138.0, "4 – 6 Floor", 145000, 20010000),
-    ukBand("UK 4", 138.0, "7 – 10 Floor", 145915, 20136270),
-    ukBand("UK 4", 138.0, "11 – 15 Floor", 155978, 21524964),
+    ukBand("UK 4", 138.0, "4 – 6 Floor", 140000, 19320000),
+    ukBand("UK 4", 138.0, "7 – 10 Floor", 143000, 19734000),
+    ukBand("UK 4", 138.0, "11 – 15 Floor", 148000, 20424000),
   ] },
   { id: "UK 5", type: "One Bedroom", area: 103.0, bands: [
-    ukBand("UK 5", 103.0, "4 – 6 Floor", 145000, 15450000),
-    ukBand("UK 5", 103.0, "7 – 10 Floor", 145915, 15029245),
-    ukBand("UK 5", 103.0, "11 – 15 Floor", 155978, 16065734),
+    ukBand("UK 5", 103.0, "4 – 6 Floor", 140000, 14420000),
+    ukBand("UK 5", 103.0, "7 – 10 Floor", 143000, 14729000),
+    ukBand("UK 5", 103.0, "11 – 15 Floor", 152000, 15656000),
   ] },
   { id: "UK 6", type: "One Bedroom", area: 102.0, bands: [
-    ukBand("UK 6", 102.0, "4 – 6 Floor", 145000, 14790000),
-    ukBand("UK 6", 102.0, "7 – 10 Floor", 145915, 14883330),
-    ukBand("UK 6", 102.0, "11 – 15 Floor", 155978, 15909756),
+    ukBand("UK 6", 102.0, "4 – 6 Floor", 140000, 14280000),
+    ukBand("UK 6", 102.0, "7 – 10 Floor", 142000, 14484000),
+    ukBand("UK 6", 102.0, "11 – 15 Floor", 152000, 15504000),
   ] },
+  // 4–6 Floor sold out (Dec 9 price sheet) — dropped entirely rather than
+  // shown at a price, so the calculator can't offer a unit that no longer
+  // exists to sell.
   { id: "UK 7", type: "Two Bedroom", area: 158.6, bands: [
-    ukBand("UK 7", 158.6, "4 – 6 Floor", 145000, 22997000),
     ukBand("UK 7", 158.6, "7 – 10 Floor", 145915, 23142119),
-    ukBand("UK 7", 158.6, "11 – 15 Floor", 159969, 25371083),
+    ukBand("UK 7", 158.6, "11 – 15 Floor", 150000, 23790000),
   ] },
 ];
 

@@ -646,7 +646,7 @@ const UK_BAND_OPTIONS = [
   "UK 4 4 – 6 Floor", "UK 4 7 – 10 Floor", "UK 4 11 – 15 Floor",
   "UK 5 4 – 6 Floor", "UK 5 7 – 10 Floor", "UK 5 11 – 15 Floor",
   "UK 6 4 – 6 Floor", "UK 6 7 – 10 Floor", "UK 6 11 – 15 Floor",
-  "UK 7 4 – 6 Floor", "UK 7 7 – 10 Floor", "UK 7 11 – 15 Floor",
+  "UK 7 7 – 10 Floor", "UK 7 11 – 15 Floor", // UK 7 4–6 Floor sold out, Dec 2026
 ];
 
 function PricingSection() {
