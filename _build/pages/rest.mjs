@@ -264,7 +264,7 @@ out["projects/urban-kaza.html"] = page({
   image: "urban-kaza-dusk-v2",
   bodyClass: "urban-kaza-page",
   title: "Urban Kaza | Apartments for Sale in Kazanchis",
-  desc: "98 exclusive residential apartments for sale in Kazanchis, near Addis Sport Park. Where sophistication meets community. From 135,000 ETB per sqm.",
+  desc: "98 exclusive residential apartments for sale in Kazanchis, near Addis Sport Park. Where sophistication meets community. From 140,000 ETB per sqm.",
   body: `
 
 ${ukIntro()}
@@ -286,7 +286,7 @@ ${ukIntro()}
     <div class="uk-hero__facts">${facts([
       { k: "Location", v: "Kazanchis", n: "Near Addis Sport Park, Addis Ababa" },
       { k: "Residences", v: "98", n: "7 unit types, floors 2F–15F" },
-      { k: "From", v: "135,000 ETB / sqm", n: "Flexible milestone-based plans" },
+      { k: "From", v: "140,000 ETB / sqm", n: "Flexible milestone-based plans" },
       { k: "Status", v: "In Progress", n: "Reserve now" },
     ], { d: 1 })}</div>
   </div>
@@ -385,7 +385,7 @@ ${ukIntro()}
       <div class="head__side"><p>Urban Kaza is backed by Hill Bottom Properties, a name synonymous with premium delivery and unmatched velocity in Ethiopia.</p></div>
     </div>
     ${facts([
-      { k: "Price", v: "From 135,000 ETB/sqm", n: "Flexible payment plans. Diaspora-friendly process." },
+      { k: "Price", v: "From 140,000 ETB/sqm", n: "Flexible payment plans. Diaspora-friendly process." },
       { k: "Availability", v: "98 residences", n: "Reserved for the few who recognise extraordinary." },
       { k: "WhatsApp", v: CO.wa, n: "Fastest response, 7 days a week.", href: "contact.html" },
       { k: "Sales gallery", v: "Kazanchis", n: "Diplomatic Corridor, Addis Ababa", href: "contact.html" },
@@ -406,7 +406,7 @@ out["projects/hillbottom-village.html"] = page({
   path: "projects/hillbottom-village.html",
   image: "hero-hillbottom-1400",
   title: "Hill Bottom Village | Apartments in Ayat, Addis Ababa",
-  desc: "Phase 1 complete and fully occupied. Block B delivers October 2026. Phase 3 opens January 2027. Ayat Square, Addis Ababa.",
+  desc: "Phase 1 complete and fully occupied. Block B delivers December 2026. Phase 3 opens January 2028. Ayat Square, Addis Ababa.",
   bodyClass: "village-page",
   body: `
 ${pageHero(1, {
@@ -438,14 +438,14 @@ ${pageHero(1, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(32px,4vw,52px)">
       <h2 class="d2">Block B: In Progress</h2>
-      <div class="head__side"><p>Block B builds on everything we learned from Block A: more units, enhanced amenities, and the same uncompromising quality. Expected completion: October 2026. Secure your unit now.</p></div>
+      <div class="head__side"><p>Block B builds on everything we learned from Block A: more units, enhanced amenities, and the same uncompromising quality. Expected completion: December 2026. Secure your unit now.</p></div>
     </div>
     <div class="proj proj--flip rv">
       <div class="proj__media">${plate("recreation-hub", "Hill Bottom Village Block B", { d: 1, ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</div>
       <div class="proj__body">
         <h3 class="d3">What's New in Phase 2</h3>
         ${projectFeatureGrid(VILLAGE_P2)}
-        ${alt(62, "Block B · October 2026")}
+        ${alt(62, "Block B · December 2026")}
         ${link("Request Phase 2 Info", "contact.html", { d: 1 })}
       </div>
     </div>
@@ -456,7 +456,7 @@ ${pageHero(1, {
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(30px,3.5vw,48px)">
       <h2 class="d2">Commercial + Recreation Center</h2>
-      <div class="head__side"><p>The final phase of Hill Bottom Village brings a world-class commercial and recreation destination to the community. Open to residents and the wider Ayat neighbourhood. Opening January 2027.</p></div>
+      <div class="head__side"><p>The final phase of Hill Bottom Village brings a world-class commercial and recreation destination to the community. Open to residents and the wider Ayat neighbourhood. Opening January 2028.</p></div>
     </div>
     <div class="proj rv">
       <div class="proj__media zoom"><a href="recreation-center.html">${plate("block-c-03", "Hill Bottom Commercial + Recreation Center plaza", { d: 1, ar: "ar", sizes: "(min-width:1000px) 55vw, 100vw" })}</a></div>
@@ -572,7 +572,7 @@ out["projects/recreation-center.html"] = page({
   path: "projects/recreation-center.html",
   image: "recreation-hub-1400",
   title: "Commercial + Recreation Center, Ayat | Hill Bottom",
-  desc: "Phase 3 of Hill Bottom Village. A world-class commercial and community destination at Ayat Square, opening January 2027.",
+  desc: "Phase 3 of Hill Bottom Village. A world-class commercial and community destination at Ayat Square, opening January 2028.",
   bodyClass: "recreation-page",
   body: `
 ${pageHero(1, {
@@ -594,7 +594,7 @@ ${pageHero(1, {
       <p class="body">Designed for the rhythm of a full day, from morning coffee and focused work to family time, dinner, and evening events.</p>
       <div class="rec-intro__facts">
         <span><b>11</b><small>Curated facilities</small></span>
-        <span><b>Jan 2027</b><small>Target opening</small></span>
+        <span><b>Jan 2028</b><small>Target opening</small></span>
         <span><b>Ayat</b><small>Addis Ababa</small></span>
       </div>
     </div>
@@ -736,7 +736,7 @@ ${pageHero(0, {
 <section class="ch ch--paper pad about-features">
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(36px,4vw,60px)">
-      <h2 class="d2">Why Hillbottom?</h2>
+      <h2 class="d2">Why Hill Bottom?</h2>
       <div class="head__side"><p>At Hill Bottom, we blend luxury with connection, offering vibrant social spaces, state-of-the-art health facilities, and lush gardens for an unparalleled lifestyle.</p></div>
     </div>
     ${featureGrid(ABOUT_PILLARS, FEATURE_ICONS)}
@@ -795,7 +795,7 @@ const teamMemberSection = () => {
 <section class="ch ch--paper pad">
   <div class="wrap">
     <div class="head rv" style="margin-bottom:clamp(36px,4vw,60px)">
-      <h2 class="d2">Meet the Team</h2>
+      <h2 class="d2">Meet the Executive Team</h2>
     </div>
     <div class="grid grid--3 team-grid">${TEAM_MEMBERS.map(teamCard).join("")}</div>
   </div>

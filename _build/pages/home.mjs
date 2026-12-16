@@ -141,7 +141,7 @@ ${welcome(0, WELCOME)}
       <svg class="status-card__mountain" viewBox="0 0 240 54" aria-hidden="true"><path class="status-card__track" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/><path class="status-card__fill" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/></svg>
     </a>
     <a class="status-card" style="--progress:66;--status-i:1" href="projects/hillbottom-village.html">
-      <span class="status-card__location">Ayat · Block B</span><span class="status-card__value">October 2026</span><span class="status-card__note">In construction</span>
+      <span class="status-card__location">Ayat · Block B</span><span class="status-card__value">December 2026</span><span class="status-card__note">In construction</span>
       <svg class="status-card__mountain" viewBox="0 0 240 54" aria-hidden="true"><path class="status-card__track" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/><path class="status-card__fill" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/></svg>
     </a>
     <a class="status-card" style="--progress:44;--status-i:2" href="projects/urban-kaza.html">
@@ -149,7 +149,7 @@ ${welcome(0, WELCOME)}
       <svg class="status-card__mountain" viewBox="0 0 240 54" aria-hidden="true"><path class="status-card__track" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/><path class="status-card__fill" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/></svg>
     </a>
     <a class="status-card" style="--progress:18;--status-i:3" href="projects/recreation-center.html">
-      <span class="status-card__location">Ayat · Phase 3</span><span class="status-card__value">January 2027</span><span class="status-card__note">Commercial + Recreation</span>
+      <span class="status-card__location">Ayat · Phase 3</span><span class="status-card__value">January 2028</span><span class="status-card__note">Commercial + Recreation</span>
       <svg class="status-card__mountain" viewBox="0 0 240 54" aria-hidden="true"><path class="status-card__track" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/><path class="status-card__fill" pathLength="100" d="M4 45 50 16l12 9 44-21 26 22 13-10 28 22 16-12 47 27"/></svg>
     </a>
   </div>
@@ -171,7 +171,7 @@ ${welcome(0, WELCOME)}
 <section class="ch ch--paper pad home-values" id="why">
   <div class="wrap">
     <div class="head head--split rv" style="margin-bottom:clamp(44px,5vw,72px)">
-      <h2 class="d2">Why Hillbottom?</h2>
+      <h2 class="d2">Why Hill Bottom?</h2>
     </div>
     <ul class="ledger rv">
       ${PILLARS.map((p) => `
@@ -197,7 +197,7 @@ ${welcome(0, WELCOME)}
         <span class="proofcard__badge" aria-hidden="true">${UI_ICON.key}</span>
         <p class="mark">Now Selling</p>
         <h2 class="d3">Urban Kaza</h2>
-        <p class="story__d">Kazanchis · 98 residences · from 135,000 ETB / sqm.</p>
+        <p class="story__d">Kazanchis · 98 residences · from 140,000 ETB / sqm.</p>
         <span class="outlined-action" aria-hidden="true">Explore Urban Kaza<span>${ICON.arrow}</span></span>
       </a>
       <a class="proofcard rv" href="buying-from-abroad.html" style="--proof-image:url('../img/feedback-abroad.webp')">

@@ -42,7 +42,7 @@ const specIcon = (name) => `<svg class="spec__icon-svg" viewBox="0 0 24 24" fill
 const SPECS = [
   { icon: "pin", v: "Kazanchis", n: "Diplomatic Quarter" },
   { icon: "units", v: "98 Units", n: "1 & 2-Bedroom Luxury" },
-  { icon: "price", v: "135,000 ETB/sq.m", n: "Flexible Installments" },
+  { icon: "price", v: "140,000 ETB/sq.m", n: "Flexible Installments" },
   { icon: "status", v: "In Progress", n: "Ayat Site On Delivery" },
 ];
 const specsGrid = `<div class="spec-grid">${SPECS.map((s) => `

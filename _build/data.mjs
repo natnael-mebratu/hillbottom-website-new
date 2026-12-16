@@ -118,7 +118,7 @@ export const PROJECTS = [
     name: "Hill Bottom Village",
     where: "Ayat Square, Addis Ababa",
     line: "Modern luxury with a touch of Ethiopian heritage.",
-    blurb: "Three phases at Ayat Square. Block A is complete and fully occupied. Block B delivers October 2026. Phase 3, the Commercial &amp; Recreation Center, opens January 2027.",
+    blurb: "Three phases at Ayat Square. Block A is complete and fully occupied. Block B delivers December 2026. Phase 3, the Commercial &amp; Recreation Center, opens January 2028.",
     status: "Block A Complete",
     stage: "Completed",
     pct: 62,
@@ -139,7 +139,7 @@ export const PROJECTS = [
     img: "urban-kaza-ext-v2",
     alt: "Urban Kaza exterior, Kazanchis",
     cta: "Explore Urban Kaza",
-    price: "135,000 ETB / sqm",
+    price: "140,000 ETB / sqm",
     units: "98",
   },
   {
@@ -149,7 +149,7 @@ export const PROJECTS = [
     where: "Ayat, Addis Ababa (Phase 3)",
     line: "Where the community gathers.",
     blurb: "A world-class commercial and recreation center: hair salon, steam sauna, Morocco bath, swimming pool, restaurant (club house), bakery, event space, children's playground and more.",
-    status: "Coming Jan 2027",
+    status: "Coming Jan 2028",
     stage: "Under Construction",
     pct: 18,
     img: "block-c-01",
@@ -174,9 +174,9 @@ export const PROJECTS = [
 /* Hero dimension line: the whole portfolio as one measured span. */
 export const PORTFOLIO_LINE = [
   { k: "Ayat · Block A", v: "Complete", n: "Delivered and fully occupied", href: "projects/hillbottom-village.html" },
-  { k: "Ayat · Block B", v: "October 2026", n: "In construction", href: "projects/hillbottom-village.html" },
+  { k: "Ayat · Block B", v: "December 2026", n: "In construction", href: "projects/hillbottom-village.html" },
   { k: "Kazanchis", v: "Urban Kaza", n: "98 residences · in progress", href: "projects/urban-kaza.html" },
-  { k: "Ayat · Phase 3", v: "January 2027", n: "Commercial + Recreation", href: "projects/recreation-center.html" },
+  { k: "Ayat · Phase 3", v: "January 2028", n: "Commercial + Recreation", href: "projects/recreation-center.html" },
 ];
 
 /* ---- brief-supplied pillars, verbatim --------------------------------- */
@@ -514,8 +514,8 @@ export const REMOTE_FAQ = [
    or verified completion percentage exists yet, so none is shown. */
 export const CONSTRUCTION = [
   { key: "urban-kaza", name: "Urban Kaza", where: "Kazanchis, near Addis Sport Park", stage: "Superstructure in progress", milestone: "3 Years", amenities: ["GYM", "Sora Sky Bar", "Restaurant", "Tona Coffee"], img: "urban-kaza-ext-v2", href: "projects/urban-kaza.html", status: "In Progress" },
-  { key: "hillbottom-village", name: "Hill Bottom Village: Block B", where: "Ayat Square, Addis Ababa", stage: "In construction", milestone: "Jan 2027", amenities: ["Restaurant", "Cafe", "Playground", "Swimming Pool", "GYM", "Sauna"], img: "block-c-10", href: "projects/hillbottom-village.html", status: "Block A Complete" },
-  { key: "recreation-center", name: "Commercial + Recreation Centre", where: "Ayat, Addis Ababa (Phase 3)", stage: "Begins after Block B handover", milestone: "Opening January 2027", img: "block-c-01", href: "projects/recreation-center.html", status: "Coming Jan 2027" },
+  { key: "hillbottom-village", name: "Hill Bottom Village: Block B", where: "Ayat Square, Addis Ababa", stage: "In construction", milestone: "December 2026", amenities: ["Restaurant", "Cafe", "Playground", "Swimming Pool", "GYM", "Sauna"], img: "block-c-10", href: "projects/hillbottom-village.html", status: "Block A Complete" },
+  { key: "recreation-center", name: "Commercial + Recreation Centre", where: "Ayat, Addis Ababa (Phase 3)", stage: "Begins after Block B handover", milestone: "Opening January 2028", img: "block-c-01", href: "projects/recreation-center.html", status: "Coming Jan 2028" },
 ].map((c) => {
   const live = mergeLiveProject(c.key);
   if (!live) return c;
