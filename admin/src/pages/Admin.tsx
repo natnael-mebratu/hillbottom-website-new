@@ -487,6 +487,62 @@ function MediaSection() {
         </div>
       </div>
 
+      <div className="border border-white/10 bg-[#0d1b2d] p-6">
+        <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Site-wide banner</p>
+        <h2 className="mt-2 text-xl font-semibold">Promo bar</h2>
+        <p className="mt-2 text-xs leading-relaxed text-white/40">
+          A thin banner at the top of every page except Urban Kaza's own page
+          (since that's usually where its link sends people). "Ends in X days"
+          is calculated automatically from the end date below — it's never
+          typed in, so it can't go stale, and the bar disappears on its own
+          once the date passes.
+        </p>
+        <div className="mt-5 space-y-4">
+          <label className="flex items-center gap-2 text-sm text-white/60">
+            <input
+              type="checkbox"
+              checked={current.promoBarActive}
+              onChange={(e) => field("promoBarActive", e.target.checked)}
+            />
+            Show the promo bar
+          </label>
+          <Field label="Ends on">
+            <input
+              type="date"
+              value={current.promoBarEndAt ? current.promoBarEndAt.slice(0, 10) : ""}
+              onChange={(e) => field("promoBarEndAt", e.target.value)}
+              className="admin-input"
+            />
+          </Field>
+          <Field label="Message">
+            <input
+              value={current.promoBarText}
+              onChange={(e) => field("promoBarText", e.target.value)}
+              placeholder="e.g. Christmas and New Year Discount: Up to 15% off"
+              className="admin-input"
+            />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Link text">
+              <input
+                value={current.promoBarLinkLabel}
+                onChange={(e) => field("promoBarLinkLabel", e.target.value)}
+                placeholder="e.g. Check Them Out"
+                className="admin-input"
+              />
+            </Field>
+            <Field label="Link URL">
+              <input
+                value={current.promoBarLinkUrl}
+                onChange={(e) => field("promoBarLinkUrl", e.target.value)}
+                placeholder="e.g. projects/urban-kaza.html"
+                className="admin-input"
+              />
+            </Field>
+          </div>
+        </div>
+      </div>
+
       <div>
         <button
           disabled={save.isPending}

@@ -3,9 +3,9 @@
    Nothing in this file is newly written marketing copy.
    Items flagged `hold:true` are placeholders the client must replace. */
 
-import { PROJECTS_LIVE, MARKETING_POSTS, TEAM_MEMBERS, TESTIMONIALS_LIVE, JOBS, PRICING_LIVE, PRICE_CALC_PROMO, HERO_VIDEO_URL, BLOG_POSTS_LIVE, VIRTUAL_TOUR, GOOGLE_ANALYTICS_ID } from "./generated-content.mjs";
+import { PROJECTS_LIVE, MARKETING_POSTS, TEAM_MEMBERS, TESTIMONIALS_LIVE, JOBS, PRICING_LIVE, PRICE_CALC_PROMO, HERO_VIDEO_URL, BLOG_POSTS_LIVE, VIRTUAL_TOUR, GOOGLE_ANALYTICS_ID, PROMO_BAR } from "./generated-content.mjs";
 
-export { MARKETING_POSTS, TEAM_MEMBERS, JOBS, PRICE_CALC_PROMO, HERO_VIDEO_URL, VIRTUAL_TOUR, GOOGLE_ANALYTICS_ID };
+export { MARKETING_POSTS, TEAM_MEMBERS, JOBS, PRICE_CALC_PROMO, HERO_VIDEO_URL, VIRTUAL_TOUR, GOOGLE_ANALYTICS_ID, PROMO_BAR };
 
 // news.html's posts, admin-managed (Blog section) — see BLOG_POSTS_LIVE's
 // own note in fetchData.mjs. blog.json is the pre-admin-panel snapshot;
@@ -475,11 +475,11 @@ export const INTEREST = [
   "1 Bedroom Residence", "2 Bedroom Residence", "Investment Opportunity", "General Inquiry",
 ];
 
+// Hill Bottom Village's card removed (client request, Dec 2026) — no real
+// virtual tour exists for it, only Urban Kaza has one.
 export const VR_TOURS = [
   { name: "Urban Kaza", where: "Kazanchis, near Addis Sport Park", img: "urban-kaza-ext-v2", status: "In Progress",
     d: "Walk every floor, amenity, and living space in full 360°: the lobby, the residential levels, and the rooftop." },
-  { name: "Hill Bottom Village", where: "Ayat Square, Addis Ababa", img: "block-c-10", status: "Block A Complete",
-    d: "Step inside the completed, occupied Phase 1 apartments before you visit in person." },
 ];
 
 /* ---- Buying From Abroad (audit §12, §28) --------------------------------

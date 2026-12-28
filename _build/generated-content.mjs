@@ -29,6 +29,14 @@ export const VIRTUAL_TOUR = {
 
 export const GOOGLE_ANALYTICS_ID = "";
 
+export const PROMO_BAR = {
+  show: false,
+  daysLeft: null,
+  text: "",
+  linkLabel: "Check Them Out",
+  linkUrl: "",
+};
+
 // Keyed by project slug, overlaid onto data.mjs's PROJECTS/CONSTRUCTION —
 // see mergeLiveProject() in data.mjs. finalRenderUrl/progressPhotos come
 // from progress_updates ("dream" = final render, "actual" = dated

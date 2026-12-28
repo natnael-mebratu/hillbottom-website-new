@@ -20,6 +20,12 @@ const siteMediaInput = z.object({
   priceCalcPromoActive: z.boolean().optional(),
   priceCalcPromoText: z.string().optional(),
   googleAnalyticsId: z.string().optional(),
+  promoBarActive: z.boolean().optional(),
+  // Admin sends a plain "YYYY-MM-DD" from a date input (or "" to clear it).
+  promoBarEndAt: z.string().optional().transform((v) => (v ? new Date(v) : null)),
+  promoBarText: z.string().optional(),
+  promoBarLinkLabel: z.string().optional(),
+  promoBarLinkUrl: z.string().optional(),
 });
 
 // Singleton config (hero video, featured project video, virtual tour

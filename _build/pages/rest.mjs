@@ -300,7 +300,7 @@ ${ukIntro()}
         <p>Urban Kaza is not another apartment block. It is a frequency shift. We took the deep, grounded soul of Ethiopia and fused it with a sharp, cosmopolitan edge. We call this Ethiopolitan Living.</p>
         <div class="btn-row uk-manifesto__actions">
           ${btn("Reserve a Unit", "contact.html", { kind: "btn--gold", d: 1 })}
-          ${btn("Virtual Tour", "vr-tours.html", { d: 1, icon: "cube" })}
+          ${btn("Virtual Tour", "vr-tours.html#virtual-tour", { d: 1, icon: "cube" })}
         </div>
       </div>
     </div>
@@ -633,11 +633,11 @@ out["vr-tours.html"] = page({
   path: "vr-tours.html",
   image: "urban-kaza-dusk-v2",
   title: "Virtual Tours | Hill Bottom Properties, Addis Ababa",
-  desc: "Explore Urban Kaza and Hill Bottom Village in full 360°. Virtual tours for buyers in Addis Ababa and the diaspora worldwide.",
+  desc: "Explore Urban Kaza in full 360°. Virtual tours for buyers in Addis Ababa and the diaspora worldwide.",
   body: `
 ${pageHero(0, {
   title: "Virtual Tours",
-  sub: "Explore Urban Kaza and Hill Bottom Village from the comfort of your screen. Walk through every floor, amenity, and living space in full 360°.",
+  sub: "Explore Urban Kaza from the comfort of your screen. Walk through every floor, amenity, and living space in full 360°.",
   imgName: "kaza-rooftop", alt: "Urban Kaza rooftop terrace",
   stations: [
     { k: "Urban Kaza", v: "Kazanchis", n: "In progress · 98 residences", href: "projects/urban-kaza.html" },
@@ -648,7 +648,7 @@ ${pageHero(0, {
 })}
 
 ${VIRTUAL_TOUR.url ? `
-<section class="ch ch--abyss pad">
+<section class="ch ch--abyss pad" id="virtual-tour" style="scroll-margin-top:110px">
   <div class="wrap">
     <div class="head rv" style="margin-bottom:clamp(26px,3vw,40px)">
       <h2 class="d2">${esc(VIRTUAL_TOUR.title || "Live Virtual Tour")}</h2>

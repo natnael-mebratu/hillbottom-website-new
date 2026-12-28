@@ -49,6 +49,13 @@ export type SiteMedia = {
   priceCalcPromoText: string;
   // GA4 Measurement ID (e.g. "G-XXXXXXXXXX") — blank disables analytics.
   googleAnalyticsId: string;
+  // Site-wide promo bar — shown everywhere except Urban Kaza's own page.
+  // "Ends in N days" is computed from promoBarEndAt, never typed in.
+  promoBarActive: boolean;
+  promoBarEndAt: string | null;
+  promoBarText: string;
+  promoBarLinkLabel: string;
+  promoBarLinkUrl: string;
   updatedAt: string;
 };
 

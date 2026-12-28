@@ -122,7 +122,7 @@ ${welcome(0, WELCOME)}
     </div>
     <div class="btn-row" style="margin-top:38px">
       ${btn(CTA.home, "projects.html", { kind: "btn--gold" })}
-      ${btn("Book a Virtual Tour", "vr-tours.html", { icon: "cube" })}
+      ${btn("Virtual Tour", "vr-tours.html#virtual-tour", { icon: "cube" })}
       <!-- Price Calculator button pulled per client ("not accurate" /
            feature on hold) — restore with: btn("Price Calculator",
            "price-calculator.html", { icon: "calculator" }) -->
@@ -231,13 +231,9 @@ ${welcome(0, WELCOME)}
   <span class="home-tours__veil"></span>
   <div class="wrap home-tours__content rv">
     <h2 class="d2">Virtual Tour of Your Future Home</h2>
-    <p>Explore our signature developments from the comfort of your screen. Virtual tours available for diaspora buyers worldwide.</p>
+    <p>Explore Urban Kaza from the comfort of your screen. Virtual tours available for diaspora buyers worldwide.</p>
     <div class="tour-portals">
-      <a class="tour-portal" href="vr-tours.html" aria-label="View Hill Bottom virtual tour">
-        <svg class="tour-portal__mark tour-portal__mark--hill" viewBox="0 0 117.6 92" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2 61.4 6.7 57.8l4 4 24.2-18.1 3.6 3.6 22.3-16.6L83 47.3l3.6-3.6 24.2 18.1 4-4 4.8 3.6"/></svg>
-        <span>Hill Bottom</span><em>View Hill Bottom</em>
-      </a>
-      <a class="tour-portal" href="vr-tours.html" aria-label="View Urban Kaza virtual tour">
+      <a class="tour-portal" href="vr-tours.html#virtual-tour" aria-label="View Urban Kaza virtual tour">
         <img class="tour-portal__mark tour-portal__mark--kaza" src="assets/img/urban-kaza-mark-official.svg" alt="" aria-hidden="true">
         <span>Urban Kaza</span><em>View Urban Kaza</em>
       </a>

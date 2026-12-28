@@ -191,6 +191,17 @@ export const siteMedia = pgTable("site_media", {
   // string means analytics stays off, same "blank = disabled" convention
   // as every other field here.
   googleAnalyticsId: varchar("google_analytics_id", { length: 32 }).notNull().default(""),
+  // Site-wide promo bar (shown on every page except Urban Kaza's own, since
+  // that's where the "Check Them Out" link sends people — see ui.mjs's
+  // page()). "Ends in N days" is computed at publish time from
+  // promoBarEndAt, not stored as text, so it's never stale; the bar hides
+  // itself automatically once that date passes, even if nobody remembers
+  // to turn promoBarActive off.
+  promoBarActive: boolean("promo_bar_active").notNull().default(false),
+  promoBarEndAt: timestamp("promo_bar_end_at"),
+  promoBarText: varchar("promo_bar_text", { length: 255 }).notNull().default(""),
+  promoBarLinkLabel: varchar("promo_bar_link_label", { length: 100 }).notNull().default("Check Them Out"),
+  promoBarLinkUrl: text("promo_bar_link_url").notNull().default(""),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 

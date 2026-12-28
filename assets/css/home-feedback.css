@@ -152,7 +152,8 @@
 .home-tours__content{position:relative;z-index:2;display:grid;justify-items:center;padding-block:clamp(100px,13vw,180px)}
 .home-tours__content .d2{max-width:15ch}
 .home-tours__content>p{max-width:55ch;margin-top:22px;color:rgba(255,255,255,.78);line-height:1.65}
-.tour-portals{display:grid;grid-template-columns:repeat(2,minmax(180px,240px));gap:clamp(36px,8vw,110px);margin-top:clamp(48px,7vw,90px)}
+.tour-portals{display:flex;justify-content:center;gap:clamp(36px,8vw,110px);margin-top:clamp(48px,7vw,90px)}
+.tour-portals .tour-portal{width:min(100%,240px)}
 .tour-portal{display:grid;justify-items:center;color:#fff}
 .tour-portal__mark{width:74px;height:86px;color:#fff;transition:transform 250ms var(--feedback-ease-out)}
 .tour-portal__mark--hill{width:82px;height:92px}
@@ -250,7 +251,7 @@
   .home-values .ledger__row:last-child{grid-column:auto}
   .home-values .ledger__t{min-height:0}
   .home-tours__content{padding-block:110px}
-  .tour-portals{grid-template-columns:repeat(2,minmax(120px,1fr));width:100%;gap:24px}
+  .tour-portals{width:100%;gap:24px}
   .tour-portal>em{opacity:1;transform:none}
   .home-residents .testimonial-card{width:78vw;min-height:250px}
   .stories-head,.stories-head>div{grid-template-columns:1fr;align-items:start}

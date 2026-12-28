@@ -415,3 +415,21 @@
 .news-chip:hover{border-color:var(--accent)}
 .news-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0D1B30}
 .news-filter__empty{margin-top:8px}
+
+/* ---------- 10. Site-wide promo bar (admin-managed, Site Media & Promo) ----
+   Fixed above the header rather than in normal flow, since .hdr is itself
+   fixed and floats over hero imagery without pushing content down — so the
+   only other thing that needs to move when this bar is showing is .hdr
+   itself, nudged down by the bar's own height. */
+.promo-bar{position:fixed;top:0;left:0;right:0;z-index:96;background:#0D1B30;border-bottom:1px solid rgba(198,178,124,.25)}
+.promo-bar__in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;
+  padding:10px var(--gut);font-family:var(--sans);font-size:.8rem;color:#F6F8FB;text-align:center}
+.promo-bar__days{font-weight:700;color:var(--gold-lit)}
+.promo-bar__sep{color:rgba(246,248,251,.3)}
+.promo-bar__link{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--gold-lit);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.promo-bar__link svg{width:13px;height:13px}
+body.has-promo-bar .hdr{top:calc(16px + 40px)}
+@media(max-width:700px){
+  .promo-bar__in{font-size:.72rem;padding:8px var(--gut)}
+  body.has-promo-bar .hdr{top:calc(16px + 52px)}
+}

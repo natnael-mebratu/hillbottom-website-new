@@ -1,6 +1,6 @@
 import { hbIntro } from "./intros.mjs";
 import fs from "fs";
-import { CO, NAV, NAV_SECONDARY, CTA, GOOGLE_ANALYTICS_ID } from "./data.mjs";
+import { CO, NAV, NAV_SECONDARY, CTA, GOOGLE_ANALYTICS_ID, PROMO_BAR } from "./data.mjs";
 
 const IMAGES = JSON.parse(fs.readFileSync(new URL("./images.json", import.meta.url), "utf8"));
 export const HAS_HERO_VIDEO = fs.existsSync(new URL("../assets/video/hillbottom-hero.mp4", import.meta.url));
@@ -221,7 +221,7 @@ const CHAT_QUESTIONS = [
   {
     q: "Can I take a virtual tour?",
     a: "Yes — explore Hill Bottom developments from wherever you are with our 360° virtual tour.",
-    link: { href: "vr-tours.html", label: "Take the virtual tour" },
+    link: { href: "vr-tours.html#virtual-tour", label: "Take the virtual tour" },
   },
   {
     q: "Can I check your projects?",
@@ -398,6 +398,10 @@ export const page = ({ title, desc, d = 0, current = "", body, bodyClass = "", h
      stay on every page. */
   const needsKaza = bodyClass.includes("urban-kaza-page");
   const needsHomeFeedback = bodyClass.includes("home-editorial") || bodyClass.includes("construction-page");
+  // Promo bar shows everywhere except Urban Kaza's own page, since that's
+  // usually where its "Check Them Out" link sends people — see the admin's
+  // own helper text once this is set (Site Media & Promo → Promo bar).
+  const showPromoBar = PROMO_BAR.show && path !== "projects/urban-kaza.html";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -431,8 +435,17 @@ ${head}
 <script>try{var c=document.documentElement.classList,s=sessionStorage;if(s.getItem("hb-intro-v3"))c.add("hbi-seen");if(s.getItem("uk-intro-v4"))c.add("uki-seen");if(matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("hbi-seen","uki-seen")}catch(e){}</script>
 <noscript><style>.hbi,.uki{display:none!important}</style></noscript>
 </head>
-<body class="${bodyClass}">
+<body class="${bodyClass}${showPromoBar ? " has-promo-bar" : ""}">
 ${CONTRACT}
+${showPromoBar ? `
+<div class="promo-bar">
+  <div class="wrap promo-bar__in">
+    <span class="promo-bar__days">Ends in ${PROMO_BAR.daysLeft} day${PROMO_BAR.daysLeft === 1 ? "" : "s"}</span>
+    <span class="promo-bar__sep" aria-hidden="true">|</span>
+    <span class="promo-bar__text">${esc(PROMO_BAR.text)}</span>
+    <a class="promo-bar__link" href="${rel(d, PROMO_BAR.linkUrl)}">${esc(PROMO_BAR.linkLabel)} ${ICON.arrow}</a>
+  </div>
+</div>` : ""}
 ${bodyClass.includes("urban-kaza-page") ? "" : hbIntro(up(d))}
 <a class="skip" href="#main">Skip to content</a>
 ${header(d, current)}
