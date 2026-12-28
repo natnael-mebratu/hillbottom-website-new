@@ -71,6 +71,13 @@
       "when": 1797285922778,
       "tag": "0009_supreme_pride",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798442004255,
+      "tag": "0010_orange_wild_child",
+      "breakpoints": true
     }
   ]
 }

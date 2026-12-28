@@ -471,6 +471,22 @@ function MediaSection() {
         </div>
       </div>
 
+      <div className="border border-white/10 bg-[#0d1b2d] p-6">
+        <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Analytics</p>
+        <h2 className="mt-2 text-xl font-semibold">Google Analytics</h2>
+        <div className="mt-5 space-y-2">
+          <Field label="Measurement ID">
+            <input
+              value={current.googleAnalyticsId}
+              onChange={(e) => field("googleAnalyticsId", e.target.value)}
+              placeholder="e.g. G-XXXXXXXXXX"
+              className="admin-input"
+            />
+          </Field>
+          <p className="text-xs text-white/40">Tracks every page on the site. Leave blank to turn analytics off entirely.</p>
+        </div>
+      </div>
+
       <div>
         <button
           disabled={save.isPending}

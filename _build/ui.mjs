@@ -1,6 +1,6 @@
 import { hbIntro } from "./intros.mjs";
 import fs from "fs";
-import { CO, NAV, NAV_SECONDARY, CTA } from "./data.mjs";
+import { CO, NAV, NAV_SECONDARY, CTA, GOOGLE_ANALYTICS_ID } from "./data.mjs";
 
 const IMAGES = JSON.parse(fs.readFileSync(new URL("./images.json", import.meta.url), "utf8"));
 export const HAS_HERO_VIDEO = fs.existsSync(new URL("../assets/video/hillbottom-hero.mp4", import.meta.url));
@@ -376,6 +376,14 @@ const ORG_JSONLD = () => `<script type="application/ld+json">${JSON.stringify({
   "sameAs": CO.social.map((s) => s.href),
 })}</script>`;
 
+// GA4 site-wide tag — admin-managed (Site Media & Promo → Google Analytics),
+// empty when no Measurement ID is set. Exported so promo.html (which
+// doesn't use page(), see promo.mjs's own <head>) can include it too.
+export const GA_SNIPPET = GOOGLE_ANALYTICS_ID
+  ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(GOOGLE_ANALYTICS_ID)}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${esc(GOOGLE_ANALYTICS_ID)}");</script>`
+  : "";
+
 export const page = ({ title, desc, d = 0, current = "", body, bodyClass = "", head = "", scripts = "", path = "", image = "hero-hillbottom-1400" }) => {
   const canonical = `${SITE_URL}/${path}`;
   const ogImage = `${SITE_URL}/assets/img/${image}.webp`;
@@ -395,6 +403,7 @@ export const page = ({ title, desc, d = 0, current = "", body, bodyClass = "", h
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+${GA_SNIPPET}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#060B14">

@@ -1,0 +1,1 @@
+ALTER TABLE "site_media" ADD COLUMN "google_analytics_id" varchar(32) DEFAULT '' NOT NULL;

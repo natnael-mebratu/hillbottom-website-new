@@ -10,7 +10,7 @@
    shown until an admin sets real values. */
 import { CO } from "../data.mjs";
 import { PROMO } from "../generated-content.mjs";
-import { esc, btn, MARK, SITE_URL } from "../ui.mjs";
+import { esc, btn, MARK, SITE_URL, GA_SNIPPET } from "../ui.mjs";
 import { inquiryForm } from "./parts.mjs";
 
 const TITLE = "Ayat Delivered. Kazanchis On Sale. | Hill Bottom Properties";
@@ -57,6 +57,7 @@ export default `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${GA_SNIPPET}
 <title>${esc(TITLE)}</title>
 <meta name="description" content="${esc(DESC)}">
 <meta name="robots" content="noindex, follow">

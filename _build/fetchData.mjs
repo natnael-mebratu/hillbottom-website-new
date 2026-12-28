@@ -22,7 +22,8 @@ async function main() {
     const { rows } = await client.query(
       `select promo_video_url, promo_gift_title, promo_gift_body, promo_partner_url,
               price_calc_promo_active, price_calc_promo_text, hero_video_url,
-              virtual_tour_provider, virtual_tour_url, virtual_tour_title
+              virtual_tour_provider, virtual_tour_url, virtual_tour_title,
+              google_analytics_id
        from site_media where id = 1`,
     );
     const row = rows[0] ?? {};
@@ -224,6 +225,11 @@ export const VIRTUAL_TOUR = {
   url: ${esc(row.virtual_tour_url)},
   title: ${esc(row.virtual_tour_title)},
 };
+
+// GA4 Measurement ID — injected site-wide (every public page, including
+// promo.html) via the gtag.js snippet in ui.mjs's page() wrapper. Empty
+// string disables analytics entirely.
+export const GOOGLE_ANALYTICS_ID = ${esc(row.google_analytics_id)};
 
 // Keyed by project slug, overlaid onto data.mjs's PROJECTS/CONSTRUCTION —
 // see mergeLiveProject() in data.mjs. finalRenderUrl/progressPhotos come

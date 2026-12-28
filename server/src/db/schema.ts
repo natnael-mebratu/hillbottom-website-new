@@ -186,6 +186,11 @@ export const siteMedia = pgTable("site_media", {
   // calculator shows nothing extra unless an admin explicitly turns it on.
   priceCalcPromoActive: boolean("price_calc_promo_active").notNull().default(false),
   priceCalcPromoText: text("price_calc_promo_text").notNull().default(""),
+  // GA4 Measurement ID (e.g. "G-XXXXXXXXXX") — injects the gtag.js snippet
+  // site-wide (every public page, including promo.html) when set; empty
+  // string means analytics stays off, same "blank = disabled" convention
+  // as every other field here.
+  googleAnalyticsId: varchar("google_analytics_id", { length: 32 }).notNull().default(""),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 

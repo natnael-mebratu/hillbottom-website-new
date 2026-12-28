@@ -47,6 +47,8 @@ export type SiteMedia = {
   // price-calculator.html's own promo banner — hidden unless active.
   priceCalcPromoActive: boolean;
   priceCalcPromoText: string;
+  // GA4 Measurement ID (e.g. "G-XXXXXXXXXX") — blank disables analytics.
+  googleAnalyticsId: string;
   updatedAt: string;
 };
 
