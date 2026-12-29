@@ -423,7 +423,11 @@ ${GA_SNIPPET}
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${ogImage}">
 ${ORG_JSONLD()}
-<link rel="icon" href="${up(d)}assets/img/favicon.svg" type="image/svg+xml">
+<!-- TEMPORARY holiday favicon (client request) — revert by swapping this
+     block back to: <link rel="icon" href="${up(d)}assets/img/favicon.svg" type="image/svg+xml"> -->
+<link rel="icon" href="${up(d)}assets/img/favicon-holiday-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="${up(d)}assets/img/favicon-holiday.png" type="image/png">
+<link rel="apple-touch-icon" href="${up(d)}assets/img/favicon-holiday-180.png">
 <link rel="preload" href="${up(d)}assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up(d)}assets/css/fonts.css">
 <link rel="stylesheet" href="${up(d)}assets/css/hb.css">
