@@ -488,6 +488,33 @@ function MediaSection() {
       </div>
 
       <div className="border border-white/10 bg-[#0d1b2d] p-6">
+        <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Analytics</p>
+        <h2 className="mt-2 text-xl font-semibold">Google Search Console</h2>
+        <p className="mt-2 text-xs leading-relaxed text-white/40">
+          A separate Google tool from Analytics above — it reports how the site actually shows up
+          in Google search (impressions, clicks, which searches find it) and lets Google know
+          about the sitemap directly. In Google Search Console, add this site as a property,
+          choose the "HTML tag" verification method, and it will show you a line like{" "}
+          <code>&lt;meta name="google-site-verification" content="abc123..." /&gt;</code> — copy
+          only the <code>abc123...</code> part into the field below, not the whole tag.
+        </p>
+        <div className="mt-5 space-y-2">
+          <Field label="Verification code">
+            <input
+              value={current.searchConsoleVerification}
+              onChange={(e) => field("searchConsoleVerification", e.target.value)}
+              placeholder="e.g. abc123xyz..."
+              className="admin-input"
+            />
+          </Field>
+          <p className="text-xs text-white/40">
+            Save, Publish, then go back to Search Console and click Verify. Leave blank if you
+            haven't set this up yet.
+          </p>
+        </div>
+      </div>
+
+      <div className="border border-white/10 bg-[#0d1b2d] p-6">
         <p className="text-xs uppercase tracking-[0.25em] text-[#c09a60]">Site-wide banner</p>
         <h2 className="mt-2 text-xl font-semibold">Promo bar</h2>
         <p className="mt-2 text-xs leading-relaxed text-white/40">

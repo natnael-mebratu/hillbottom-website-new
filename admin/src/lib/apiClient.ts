@@ -49,6 +49,9 @@ export type SiteMedia = {
   priceCalcPromoText: string;
   // GA4 Measurement ID (e.g. "G-XXXXXXXXXX") — blank disables analytics.
   googleAnalyticsId: string;
+  // Google Search Console's "HTML tag" verification value — just the
+  // content="..." part, not the whole meta tag.
+  searchConsoleVerification: string;
   // Site-wide promo bar — shown everywhere except Urban Kaza's own page.
   // "Ends in N days" is computed from promoBarEndAt, never typed in.
   promoBarActive: boolean;

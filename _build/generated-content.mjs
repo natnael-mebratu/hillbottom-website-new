@@ -29,6 +29,8 @@ export const VIRTUAL_TOUR = {
 
 export const GOOGLE_ANALYTICS_ID = "";
 
+export const SEARCH_CONSOLE_VERIFICATION = "";
+
 export const PROMO_BAR = {
   show: false,
   daysLeft: null,

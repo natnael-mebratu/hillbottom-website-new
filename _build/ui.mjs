@@ -1,6 +1,6 @@
 import { hbIntro } from "./intros.mjs";
 import fs from "fs";
-import { CO, NAV, NAV_SECONDARY, CTA, GOOGLE_ANALYTICS_ID, PROMO_BAR } from "./data.mjs";
+import { CO, NAV, NAV_SECONDARY, CTA, GOOGLE_ANALYTICS_ID, SEARCH_CONSOLE_VERIFICATION, PROMO_BAR } from "./data.mjs";
 
 const IMAGES = JSON.parse(fs.readFileSync(new URL("./images.json", import.meta.url), "utf8"));
 export const HAS_HERO_VIDEO = fs.existsSync(new URL("../assets/video/hillbottom-hero.mp4", import.meta.url));
@@ -384,6 +384,12 @@ export const GA_SNIPPET = GOOGLE_ANALYTICS_ID
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${esc(GOOGLE_ANALYTICS_ID)}");</script>`
   : "";
 
+// Google Search Console's "HTML tag" verification method — empty when no
+// code is set. Exported for the same reason GA_SNIPPET is (promo.html).
+export const SEARCH_CONSOLE_META = SEARCH_CONSOLE_VERIFICATION
+  ? `<meta name="google-site-verification" content="${esc(SEARCH_CONSOLE_VERIFICATION)}">`
+  : "";
+
 export const page = ({ title, desc, d = 0, current = "", body, bodyClass = "", head = "", scripts = "", path = "", image = "hero-hillbottom-1400" }) => {
   const canonical = `${SITE_URL}/${path}`;
   const ogImage = `${SITE_URL}/assets/img/${image}.webp`;
@@ -408,6 +414,7 @@ export const page = ({ title, desc, d = 0, current = "", body, bodyClass = "", h
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${GA_SNIPPET}
+${SEARCH_CONSOLE_META}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#060B14">

@@ -23,7 +23,7 @@ async function main() {
       `select promo_video_url, promo_gift_title, promo_gift_body, promo_partner_url,
               price_calc_promo_active, price_calc_promo_text, hero_video_url,
               virtual_tour_provider, virtual_tour_url, virtual_tour_title,
-              google_analytics_id,
+              google_analytics_id, search_console_verification,
               promo_bar_active, promo_bar_end_at, promo_bar_text, promo_bar_link_label, promo_bar_link_url
        from site_media where id = 1`,
     );
@@ -241,6 +241,12 @@ export const VIRTUAL_TOUR = {
 // promo.html) via the gtag.js snippet in ui.mjs's page() wrapper. Empty
 // string disables analytics entirely.
 export const GOOGLE_ANALYTICS_ID = ${esc(row.google_analytics_id)};
+
+// Google Search Console's "HTML tag" verification value — injected as
+// <meta name="google-site-verification"> on every page when set. Separate
+// from Analytics above: this is what lets Search Console confirm you own
+// the site and start reporting real Google search performance.
+export const SEARCH_CONSOLE_VERIFICATION = ${esc(row.search_console_verification)};
 
 // Site-wide promo bar (ui.mjs's page() wrapper, hidden on
 // projects/urban-kaza.html). daysLeft and show are both computed here, at

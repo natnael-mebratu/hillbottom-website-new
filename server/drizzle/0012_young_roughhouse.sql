@@ -1,0 +1,1 @@
+ALTER TABLE "site_media" ADD COLUMN "search_console_verification" varchar(100) DEFAULT '' NOT NULL;

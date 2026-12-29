@@ -191,6 +191,14 @@ export const siteMedia = pgTable("site_media", {
   // string means analytics stays off, same "blank = disabled" convention
   // as every other field here.
   googleAnalyticsId: varchar("google_analytics_id", { length: 32 }).notNull().default(""),
+  // Google Search Console's "HTML tag" verification method — just the
+  // content="..." value from the meta tag Search Console shows you, not
+  // the whole tag. Injected as <meta name="google-site-verification"> on
+  // every page when set. Separate from Google Analytics above: Analytics
+  // tracks visitor behavior, Search Console reports how the site actually
+  // performs in Google's own search results (impressions, clicks, which
+  // queries find it) and lets Google know about sitemap.xml directly.
+  searchConsoleVerification: varchar("search_console_verification", { length: 100 }).notNull().default(""),
   // Site-wide promo bar (shown on every page except Urban Kaza's own, since
   // that's where the "Check Them Out" link sends people — see ui.mjs's
   // page()). "Ends in N days" is computed at publish time from
