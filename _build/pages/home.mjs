@@ -193,7 +193,7 @@ ${welcome(0, WELCOME)}
         <p class="story__d">Completed and occupied.</p>
         <span class="outlined-action" aria-hidden="true">View delivered project<span>${ICON.arrow}</span></span>
       </a>
-      <a class="proofcard rv" href="projects/urban-kaza.html" style="--proof-image:url('../img/urban-kaza-dusk-v2.webp')">
+      <a class="proofcard rv" href="projects/urban-kaza.html" style="--proof-image:url('../img/proof-urban-kaza.webp')">
         <span class="proofcard__badge" aria-hidden="true">${UI_ICON.key}</span>
         <p class="mark">Now Selling</p>
         <h2 class="d3">Urban Kaza</h2>
