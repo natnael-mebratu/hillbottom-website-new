@@ -27,6 +27,7 @@ const siteMediaInput = z.object({
   promoBarText: z.string().optional(),
   promoBarLinkLabel: z.string().optional(),
   promoBarLinkUrl: z.string().optional(),
+  promoBarBackgroundImage: z.string().optional(),
 });
 
 // Singleton config (hero video, featured project video, virtual tour

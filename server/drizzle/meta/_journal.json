@@ -92,6 +92,13 @@
       "when": 1798581301806,
       "tag": "0012_young_roughhouse",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798703188366,
+      "tag": "0013_lucky_black_panther",
+      "breakpoints": true
     }
   ]
 }

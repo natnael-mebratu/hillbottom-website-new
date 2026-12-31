@@ -59,6 +59,7 @@ export type SiteMedia = {
   promoBarText: string;
   promoBarLinkLabel: string;
   promoBarLinkUrl: string;
+  promoBarBackgroundImage: string;
   updatedAt: string;
 };
 

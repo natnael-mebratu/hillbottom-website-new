@@ -210,6 +210,9 @@ export const siteMedia = pgTable("site_media", {
   promoBarText: varchar("promo_bar_text", { length: 255 }).notNull().default(""),
   promoBarLinkLabel: varchar("promo_bar_link_label", { length: 100 }).notNull().default("Check Them Out"),
   promoBarLinkUrl: text("promo_bar_link_url").notNull().default(""),
+  // Optional background image (a seasonal banner, e.g. a Christmas design)
+  // behind the bar's text. Blank keeps the plain navy background.
+  promoBarBackgroundImage: text("promo_bar_background_image").notNull().default(""),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 

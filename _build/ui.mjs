@@ -449,7 +449,7 @@ ${head}
 <body class="${bodyClass}${showPromoBar ? " has-promo-bar" : ""}">
 ${CONTRACT}
 ${showPromoBar ? `
-<div class="promo-bar">
+<div class="promo-bar${PROMO_BAR.backgroundImage ? " promo-bar--img" : ""}"${PROMO_BAR.backgroundImage ? ` style="background-image:url('${esc(PROMO_BAR.backgroundImage)}')"` : ""}>
   <div class="wrap promo-bar__in">
     <span class="promo-bar__days">Ends in ${PROMO_BAR.daysLeft} day${PROMO_BAR.daysLeft === 1 ? "" : "s"}</span>
     <span class="promo-bar__sep" aria-hidden="true">|</span>

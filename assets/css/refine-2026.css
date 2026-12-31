@@ -422,7 +422,9 @@
    only other thing that needs to move when this bar is showing is .hdr
    itself, nudged down by the bar's own height. */
 .promo-bar{position:fixed;top:0;left:0;right:0;z-index:96;background:#0D1B30;border-bottom:1px solid rgba(198,178,124,.25)}
-.promo-bar__in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;
+.promo-bar--img{background-size:cover;background-position:center}
+.promo-bar--img::before{content:"";position:absolute;inset:0;background:rgba(10,4,6,.3)}
+.promo-bar__in{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;
   padding:10px var(--gut);font-family:var(--sans);font-size:.8rem;color:#F6F8FB;text-align:center}
 .promo-bar__days{font-weight:700;color:var(--gold-lit)}
 .promo-bar__sep{color:rgba(246,248,251,.3)}

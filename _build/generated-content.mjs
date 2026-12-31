@@ -37,6 +37,7 @@ export const PROMO_BAR = {
   text: "",
   linkLabel: "Check Them Out",
   linkUrl: "",
+  backgroundImage: "",
 };
 
 // Keyed by project slug, overlaid onto data.mjs's PROJECTS/CONSTRUCTION —

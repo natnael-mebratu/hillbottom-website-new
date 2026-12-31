@@ -24,7 +24,7 @@ async function main() {
               price_calc_promo_active, price_calc_promo_text, hero_video_url,
               virtual_tour_provider, virtual_tour_url, virtual_tour_title,
               google_analytics_id, search_console_verification,
-              promo_bar_active, promo_bar_end_at, promo_bar_text, promo_bar_link_label, promo_bar_link_url
+              promo_bar_active, promo_bar_end_at, promo_bar_text, promo_bar_link_label, promo_bar_link_url, promo_bar_background_image
        from site_media where id = 1`,
     );
     const row = rows[0] ?? {};
@@ -258,6 +258,7 @@ export const PROMO_BAR = {
   text: ${esc(row.promo_bar_text)},
   linkLabel: ${esc(row.promo_bar_link_label || "Check Them Out")},
   linkUrl: ${esc(row.promo_bar_link_url)},
+  backgroundImage: ${esc(row.promo_bar_background_image)},
 };
 
 // Keyed by project slug, overlaid onto data.mjs's PROJECTS/CONSTRUCTION —

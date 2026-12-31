@@ -567,6 +567,18 @@ function MediaSection() {
               />
             </Field>
           </div>
+          <Field label="Background image (optional)">
+            <ImageUrlField
+              value={current.promoBarBackgroundImage}
+              onChange={(url) => field("promoBarBackgroundImage", url)}
+              placeholder="Image URL"
+            />
+          </Field>
+          <p className="text-xs text-white/40">
+            A seasonal banner (like a Christmas design) behind the bar's text. Leave blank for
+            the plain navy bar. Pick something wide and short — it stretches to fill the thin
+            strip at the top of every page.
+          </p>
         </div>
       </div>
 

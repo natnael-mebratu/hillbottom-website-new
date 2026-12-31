@@ -1,0 +1,1 @@
+ALTER TABLE "site_media" ADD COLUMN "promo_bar_background_image" text DEFAULT '' NOT NULL;
